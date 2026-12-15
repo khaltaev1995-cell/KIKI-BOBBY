@@ -124,3 +124,9 @@ ffmpeg -i Fetch.mp4 -i build/story.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a
 [Сцена с новой музыкой](KikiMusic.mp4) · [Музыка отдельно](KikiTheme.mp3)
 
 В soundtrack.py метод Score.motif играет тему Кики, Score.bobby — ответ Бобби. Звуки инструментов синтезируются программно. Запуск bash soundtrack.sh собирает обе версии без перерисовки видео.
+
+## Серия 1 · Кто бросил мяч обратно?
+
+[Видео](Beach01.mp4) · [Описание RU / EN](Beach01.md)
+
+Для повторной сборки используйте bash beach.sh. Звуки смеха и ударов по дереву перечислены в audio/CREDITS.md.
