@@ -176,3 +176,9 @@ ffmpeg -i Fetch.mp4 -i build/story.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a
 ## [Фальшивый финиш](Race.mp4)
 
 Гонка Кики и Бобби в Дубае. 20 секунд. Сборка через bash race.sh. [Звуки](audio/CREDITS.md).
+
+## [Where’s the Duckling?](FindDucky.mp4) · 22 секунды
+
+[Сюжет, сборка и восемь идей для семейного просмотра](FindDucky.md) · [Сценарий](FindDucky.json) · [Звуки](audio/CREDITS.md)
+
+Запуск из корня — `python3 kb_render.py FindDucky.json final`. Для проверки поз замените final на sheet, для быстрого просмотра со звуком на draft, для обновления только звука на remix.

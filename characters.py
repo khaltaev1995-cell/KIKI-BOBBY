@@ -126,7 +126,7 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
  elif point:
   u=30+78*point;line(K,18,22,25,(u,19));line(A,13,22,25,(u,19));paw(u,19,12,W);line(K,10,u+5,14,(u+18,14));line(W,6,u+5,14,(u+18,14))
  pop()
-def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False,mood=None,phase=None):
+def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False,mood=None,phase=None,reach=None):
  push(x,y,0,face,1)
  a=sin(21*t);b=cos(21*t)
  if not run:a=sin(7*t)
@@ -142,6 +142,7 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
   paw(u+7,v,23,W)
  e(-6,101,62,55,G,K,4);e(9,110,37,40,W)
  for j in [-1,1]:
+  if j==1 and reach is not None:continue
   u=j*(48-37*a*run);v=143-j*b*23*run
   if phase is not None:
    dx,dy=stride(phase+0.5,j,run)
@@ -177,7 +178,13 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  e(53,6,12,4,'776282',r=-.13);e(47,5,4,2,'fff7e5')
  e(76,16,3,2,'927994')
  for m,n in [(6,21),(15,29),(-2,30)]:e(m,n,2,2,B)
- pop();pop()
+ pop()
+ if reach is not None:
+  # Front paw target in head-origin local coordinates (also works mirrored).
+  u,v=reach
+  limb((39,90),(u-5,v),29,G,-1,40)
+  paw(u,v,19,W)
+ pop()
 
 from rig import FACES, stride, joint
 

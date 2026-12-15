@@ -2,3 +2,4 @@ pycairo
 cairocffi
 numpy
 scipy
+Pillow>=9.1

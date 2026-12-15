@@ -1,0 +1,13 @@
+{
+  "title": "Where’s the Duckling? 🐥 | Kiki & Bobby",
+  "duration": 22,
+  "swaps": [[2.33,3.62,1,2],[4,5.54,1,0]],
+  "beats": {
+    "hide":0.83, "choose":7.21, "pop":8.25, "tiptoe":11.38,
+    "run":12.75, "spring":16.0, "land":17.08,
+    "peek":18.38, "return":20.42, "home":21.46
+  },
+  "frames": [0,0.58,0.92,1.98,2.99,3.66,4.75,5.6,6.48,7.21,8.04,8.6,9.42,10.58,11.85,12.6,13.4,14.95,15.95,16.52,17.21,18,18.9,19.74,20.86,21.52,21.96],
+  "kiki": [[0,"delighted"],[0.78,"proud"],[1.42,"smug"],[2.3,"teasing"],[3.65,"amazed"],[4.1,"determined"],[5.47,"hopeful"],[6.58,"smug"],[7.65,"curious"],[8.25,"stunned"],[9.02,"laughing"],[10.03,"teasing"],[11.35,"alarmed"],[12.72,"determined"],[14.16,"thrilled"],[15.84,"stunned"],[16.83,"amazed"],[17.24,"teasing"],[18.42,"delighted"],[19.08,"laughing"],[20.35,"amazed"],[21.32,"delighted"]],
+  "bobby": [[0,"curious"],[0.81,"amazed"],[1.5,"happy"],[2.34,"curious"],[3.71,"suspicious"],[4,"stunned"],[5.58,"curious"],[6.73,"proud"],[7.64,"suspicious"],[8.25,"stunned"],[8.8,"alarmed"],[9.72,"shy"],[10.78,"curious"],[11.4,"stunned"],[12.75,"eager"],[14.12,"determined"],[15.95,"stunned"],[17.24,"suspicious"],[18.42,"amazed"],[19.3,"laughing"],[20.35,"delighted"],[21.36,"curious"]]
+}
