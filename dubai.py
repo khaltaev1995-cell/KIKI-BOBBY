@@ -2,7 +2,7 @@
 from math import sin,cos,pi
 import art,trip,characters
 from characters import e,p,box,line
-def background(t,place='jumeirah'):
+def background(t,place='jumeirah',scroll=0):
     trip.t=t;trip.c=characters.c
     trip.sky(3)
     if place=='jumeirah':
@@ -15,7 +15,8 @@ def background(t,place='jumeirah'):
         line('fdfae4',5,174,208,(140,208))
         e(145,205,16,4,'427d9d')
     elif place=='jbr':
-        for j in range(9):
+        characters.push(-scroll*.12,0)
+        for j in range(15):
             y=291+sin(j*4)*28
             box(43*j,y,39,110,'e7bc8c')
             for i in range(6):box(43*j+4,y+6+12*i,29,6,'5485a1')
@@ -25,10 +26,12 @@ def background(t,place='jumeirah'):
             e(180+113*cos(a),223+113*sin(a),7,4,'367ca1')
         e(180,223,113,113,None,'ffffff',5)
         for x in (120,240):line('fffde6',8,x,360,(180,223))
+        characters.pop()
     else:raise ValueError(place)
     art.wash(355,120,'139eca','51ead9')
     for i in range(24): e((i*47+sin(t*2+i)*6)%370,365+i*2.7,8,1.5,'bdfffa')
     trip.water(415+sin(t*2)*4,'f7ffff')
     trip.water(426+sin(t*2)*4,'ffda93')
-    for i in range(14):e(i*31,530+51*sin(i*7),7,1.7,'e8ad61')
-    trip.palm(-25,454,1.31);trip.palm(387,461,1.18)
+    for i in range(14):e((i*31-scroll)%434,530+51*sin(i*7),7,1.7,'e8ad61')
+    trip.palm(-25-scroll*.47,454,1.31);trip.palm(387-scroll*.47,461,1.18)
+    if scroll>140:trip.palm(712-scroll*.47,460,1.1)
