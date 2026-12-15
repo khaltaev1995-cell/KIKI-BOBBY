@@ -21,9 +21,11 @@ def box(x,y,a,b,f):color(f);c.rectangle(x,y,a,b);c.fill()
 def clamp(a):return max(0,min(1,a))
 def eye(x,y,a,b,dx,dy,cat=False,closed=False):
  push(x,y,0,a/16,b/17)
- if closed:
+ if closed>=.94:
   line(K,3.5,-13,3,(-6,-6,7,-6,13,3))
   pop();return
+ c.translate(0,closed*2)
+ c.scale(1,1-closed)
  e(0,0,16,17,'fffdf4',K,2.3)
  push()
  c.scale(15,16);c.arc(0,0,1,0,2*pi);c.clip();c.scale(1/15,1/16)
@@ -127,6 +129,7 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
 def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False,mood=None,phase=None):
  push(x,y,0,face,1)
  a=sin(21*t);b=cos(21*t)
+ if not run:a=sin(7*t)
  for k,w in [(K,24),(G,17)]:line(k,w,-43,107,(-105,127,-99,55+22*a,-123,70+24*a))
  e(-122,70+24*a,10,11,W,K,2)
  for j in [-1,1]:
@@ -165,7 +168,7 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  line('ee8c53',4,-13,3,(-27,24,-42,78,-24,91))
  pop()
  p(B,None,0,-43,-27,(-41,-74,17,-61,22,-20),(26,10,9,27,-21,22),(-40,19,-47,2,-43,-27))
- expression(mood or ('thrilled' if run or pant else 'curious'),21,-19,1.51,look,blink or sneeze>.35,cross)
+ expression(mood or ('thrilled' if run or pant else 'curious'),21,-19,1.51,look,max(blink,float(sneeze>.35)),cross)
  e(26,43,42,26,W,K,2.6)
  mouth(mood or ('thrilled' if run or pant else 'curious'),28,52,1.48)
  e(34,25,58,23,W,K,3)
@@ -183,13 +186,22 @@ def limb(root, tip, width, fill, bend, length):
     for col,w in [(K,width),(fill,width-5)]:
         line(col,w,*root,mid,tip)
 
+def eyelids(time, beats):
+    """Fast closing, a two-frame hold and a slower reopening."""
+    from motion import track
+    return max((track(time,(a-.095,0),(a-.015,1),(a+.055,1),(a+.19,0))
+                for a in beats if abs(time-a)<.2),default=0)
+
 def expression(name,x,y,size,look,blink,cross=False):
  row,col=FACES[name]
- push(x,y,0,size,size)
  catlike=size==1
+ # Callers can pass explicit 0.0 for wide eyes during a timed reaction.
+ if blink is False:
+  blink=eyelids(t%8,(1.3,4.6,6.95) if catlike else (.68,3.0,3.38,6.25))
+ push(x,y,0,size,size)
  for j in [-1,1]:
   b=[16,17,14,16,15][row]
-  eye(j*18,0,17 if catlike else 16,b+1 if catlike else b,look[0]-(j*.8 if cross else 0),look[1],catlike,blink or row==4)
+  eye(j*18,0,17 if catlike else 16,b+1 if catlike else b,look[0]-(j*.8 if cross else 0),look[1],catlike,max(blink,float(row==4)))
   if catlike and not blink and row!=4:
    line(K,2,j*32,-8,(j*37,-12))
    line(K,1.6,j*33,-5,(j*38,-7))
@@ -198,6 +210,7 @@ def expression(name,x,y,size,look,blink,cross=False):
   inner=[-22,-26,-18,-27,-19][row]
   if name in ('smug','teasing','curious') and j<0:inner-=4;outer-=2
   if catlike and name in ("smug","teasing") and j==1:inner+=3;outer+=4
+  outer+=2*sin(t*4+j)+blink*4;inner+=2*sin(t*4)+blink*4
   line(K,2.8,j*29,outer,(j*24,outer-4,j*17,inner-2,j*10,inner))
  pop()
 
