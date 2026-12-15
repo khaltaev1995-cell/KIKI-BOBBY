@@ -26,7 +26,7 @@ def eye(x,y,a,b,dx,dy,cat=False,closed=False):
 def paw(x,y,a,f):
  e(x,y,a,a*.82,f,K,3)
  for j in [-1,1]:line(K,1.6,x+j*a*.31,y+a*.69,(x+j*a*.29,y+a*.4))
-def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False):
+def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False):
  push(x,y,.08*sin(15*t)*run,face,1)
  # tail
  q=sin(6*t)
@@ -48,12 +48,13 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False):
   line(K,3,j*30,-25,(j*14,-21-j*5))
   for v in [0,7]:line(K,1.8,j*31,15+v,(j*62,10+v*2))
  p('f58492',K,2,0,12,(12,12),(6,18))
- line(K,2.5,-3,21,(3,25,6,19,6,18),(9,25,18,23,21,17))
+ if laugh:e(6,26,12,8,K);e(6,30,7,3,"ff8391")
+ else:line(K,2.5,-3,21,(3,25,6,19,6,18),(9,25,18,23,21,17))
  pop()
  if point:
   u=30+78*point;line(K,18,22,25,(u,19));line(A,13,22,25,(u,19));paw(u,19,12,W);line(K,10,u+5,14,(u+18,14));line(W,6,u+5,14,(u+18,14))
  pop()
-def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False):
+def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False):
  push(x,y,0,face,1)
  a=sin(21*t);b=cos(21*t)
  for k,w in [(K,24),(G,17)]:line(k,w,-43,107,(-105,127,-99,55+22*a,-123,70+24*a))
@@ -67,13 +68,13 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False):
   line(K,29,j*39,90,(u,v));line(G,22,j*39,90,(u,v));paw(u+5,v,19,W)
  e(0,69,62,16,'15bfae',K,4);e(16,85,12,12,'ffcf38',K);e(13,81,3,3,W)
  push(0,0,tilt)
- e(64,-33,31,50,B,K,4,-.4-run*.6)
+ e(64,-33,31,50,B,K,4,-.4-run*.6-ear)
  e(0,-3,83,83,G,K,5);e(-24,-62,32,12,'ffbd57',None,0,-.29)
  p(G,K,3,-32,-79,(-35,-96),(-17,-85),(-18,-99),(5,-85))
- e(-68,-18,31,67,B,K,4,.36+run*(.96+.29*a)+.13*sin(8*t));e(-78,-16,9,30,'bf5732',None,0,.32)
+ e(-68,-18,31,67,B,K,4,.36+run*(.96+.29*a)+.13*sin(8*t)+ear);e(-78,-16,9,30,'bf5732',None,0,.32)
  e(-6,-17,33,42,B)
  for j in [-1,1]:
-  eye(22+27*j,-17,24,32,*look,False,blink or sneeze>.35)
+  eye(22+27*j,-17,24,32,(look[0]-j*.8 if cross else look[0]),look[1],False,blink or sneeze>.35)
   line(K,5,22+j*34,-57,(22+j*16,-61+6*sin(t*5)))
  e(30,40,39,27,K)
  if run or pant:

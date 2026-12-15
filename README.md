@@ -33,3 +33,11 @@ cd pilot
 python3 score.py
 python3 chase.py | ffmpeg -f rawvideo -pix_fmt bgra -s 720x1280 -r 24 -i - -i score.wav -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 160k pilot.mp4
 ~~~
+
+## 2.1 · Красный нос
+
+[Посмотреть тест со звуком](RedNose.mp4) · 5 секунд, 1080 × 1920, 24 кадра/с.
+
+Запуск через `bash prank.sh`. Готовый ролик появится в build/RedNose.mp4.
+
+В motion.py функция bounce(t, start, duration, height) возвращает высоту над полом, масштаб по вертикали и отклонение ушей. Для смены ритма меняйте время старта и длительность в секундах. В prank.py показано, как привязать предмет к носу Бобби после прыжка. Функция track плавно меняет значение между ключевыми позами, а settle добавляет затухающие колебания.
