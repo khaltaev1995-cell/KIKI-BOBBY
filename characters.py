@@ -133,7 +133,8 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
    a=5+j*7
    p('fffdf4',K,.65,a-2,22,(a+2,22),(a,26))
 
- if helmet: sport_cap(1,-31,.86,helmet)
+ if callable(helmet): helmet()
+ elif helmet: sport_cap(1,-31,.86,helmet)
  pop()
  if gesture=='scheme':
   for j in [-1,1]:
@@ -206,7 +207,8 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  e(53,6,12,4,'776282',r=-.13);e(47,5,4,2,'fff7e5')
  e(76,16,3,2,'927994')
  for m,n in [(6,21),(15,29),(-2,30)]:e(m,n,2,2,B)
- if helmet: sport_cap(-4,-59,1.48,helmet)
+ if callable(helmet): helmet()
+ elif helmet: sport_cap(-4,-59,1.48,helmet)
  pop()
  if reach is not None:
   # Front paw target in head-origin local coordinates (also works mirrored).

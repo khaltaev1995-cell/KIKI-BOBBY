@@ -63,7 +63,7 @@ def voice(key,duration,variant=0):
 
 def mix_scene(calls,lengths,events,score,fx,n):
     """Keep dialogue in the centre. Music and effects yield independently."""
-    lead=Mixer(15)
+    lead=Mixer(len(score)/R)
     t=np.arange(len(score))/R
     space=np.zeros_like(t)
     for j,(at,who,key) in enumerate(calls):
@@ -83,7 +83,8 @@ def master(path,total):
     peak=maximum_filter1d(np.max(np.abs(y),axis=1),size=round(R*.028))
     g=np.minimum(1,.787/np.maximum(1e-6,peak))
     y*=gaussian_filter1d(g,R*.0032,truncate=3)[:,None]
-    y*=np.interp(np.arange(len(y))/R,[0,.016,14.87,15],[0,1,1,0])[:,None]
+    duration=len(y)/R
+    y*=np.interp(np.arange(len(y))/R,[0,.016,duration-.13,duration],[0,1,1,0])[:,None]
     assert np.isfinite(y).all() and np.max(abs(y))<.79
     write(path,R,np.rint(y*32767).astype('<i2'))
 

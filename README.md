@@ -1,5 +1,7 @@
 # KIKI & BOBBY
 
+[**Париж под снегом · два рилса**](paris/README.md) · [Шарф снеговика](ParisScarf.mp4) · [Гонка на берете](ParisSled.mp4)
+
 [**Office Day · Офисный день · 2 минуты, 16∶9**](office/README.md) · [Кадры](office/frames.jpg) · [Главы со звуком](office/chapters)
 
 [**The Great Dubai Scooter Race · гонка на самокатах, 3 минуты, 16∶9**](scooter/README.md) · [Кадры](scooter/cuts.jpg) · [Главы со звуком](scooter/chapters)

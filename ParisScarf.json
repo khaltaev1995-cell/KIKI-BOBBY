@@ -1,0 +1,6 @@
+{
+  "paris":"scarf", "duration":22.5, "title":"Who Stole the Snowman’s Scarf? 🧣 | Kiki & Bobby in Paris",
+  "frames":[0.03,1.4,2.2,3.75,5.8,6.6,7.53,9.57,11.16,13.81,14.75,15.33,17.65,18.87,19.75,20.15,21.53,22.33],
+  "calls":[[0.22,"k","oops"],[1.67,"b","whine"],[2.71,"b","woof"],[3.35,"k","tease"],[4.64,"k","call"],[5.58,"b","yip"],[6.53,"b","howl"],[8.46,"k","ask"],[10.08,"b","soft"],[12.07,"k","hush"],[13.39,"b","arf"],[14.68,"k","purr"],[16.23,"b","yay"],[18.52,"k","oops"],[19.7,"b","arf"],[21.0,"k","cheer"]],
+  "fx":[[0.05,"swirl"],[1.29,"pop"],[2.48,"boing"],[3.53,"giggle"],[4.42,"trudge"],[5.07,"pluck"],[5.81,"pluck"],[6.21,"boing"],[6.98,"snow"],[8.55,"swirl"],[9.6,"snow"],[10.61,"quack"],[11.48,"quack"],[12.73,"trudge"],[14.33,"bell"],[15.28,"quack"],[15.77,"snow"],[17.56,"twinkle"],[18.1,"drop"],[19.16,"snow"],[19.36,"thump"],[20.21,"quack"],[20.51,"giggle"],[21.48,"bell"]]
+}

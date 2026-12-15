@@ -9,6 +9,12 @@ FPS = 24
 
 
 def renderers(story, width):
+    if 'paris' in story:
+        from paris.film import draw
+        from paris.music import score
+        if story['paris'] not in ('scarf','sled'):
+            raise ValueError('Unknown Paris reel')
+        return lambda t: draw(story,t,width), lambda path: score(story,path), width
     if 'short' in story:
         from importlib import import_module
         from shorts.stage import validate
@@ -98,11 +104,13 @@ def main():
             codec = ['-vf',f'scale={width}:-2','-c:v','libx264','-threads','5',
                      '-preset','veryfast' if mode=='draft' else 'medium','-tune','animation',
                      '-crf','23' if mode=='draft' else ('22' if 'short' in story else '20'),'-pix_fmt','yuv420p']
+            if mode == 'final' and 'paris' in story:
+                codec += ['-maxrate','3660k','-bufsize','4850k']
             if mode == 'final' and story.get('short') == 'perfume':
                 # Limit bursts from the flower arch during fast camera moves.
                 codec += ['-maxrate','4200k','-bufsize','6400k']
         cmd = ['ffmpeg','-v','error',*video,'-i',str(wav),'-map','0:v:0','-map','1:a:0',
-               *codec,'-c:a','aac','-b:a','192k','-ar','48000','-ac','2',
+               *codec,'-c:a','aac','-b:a','256k' if 'paris' in story else '192k','-ar','48000','-ac','2',
                '-movflags','+faststart',str(movie)]
         if mode=='remix':
             sp.run(cmd,check=True)

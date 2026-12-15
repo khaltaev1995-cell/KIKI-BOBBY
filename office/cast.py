@@ -21,7 +21,7 @@ def call(n,t,tag):
     return 0
 
 def actor(n,t,tag,x,y,z,mood='happy',*,face=None,look=(.64,.09),tilt=0,run=0,phase=None,
-          jump=None,hit=-10,reach=None,squeeze=1,roll=0,gesture=None,sh=True,closed=0):
+          jump=None,hit=-10,reach=None,squeeze=1,roll=0,gesture=None,sh=True,closed=0,voice=None,hat=None):
     cat=tag=='k'
     if face is None:face=1 if cat else -1
     lift=0
@@ -52,7 +52,7 @@ def actor(n,t,tag,x,y,z,mood='happy',*,face=None,look=(.64,.09),tilt=0,run=0,pha
         dx=reach[0]-x
         dy=reach[1]-feet
         target=((dx*cos(roll)+dy*sin(roll))/(sx*unit),(-dx*sin(roll)+dy*cos(roll))/(sy*unit)+off)
-    args=dict(mood=mood,look=gaze,blink=lid,phase=phase if run>.02 else None,reach=target,voice=call(n,t,tag))
+    args=dict(mood=mood,look=gaze,blink=lid,phase=phase if run>.02 else None,reach=target,voice=call(n,t,tag) if voice is None else voice,helmet=hat)
     push(0,0,0,unit,unit)
     if cat:
         m.cat(0,-off,1,run,clamp(lift/60),0,0,gesture=gesture,lean=tilt+.13*lag,
