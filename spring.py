@@ -6,7 +6,7 @@ from characters import C
 from rig import wall,rebound,squash
 from motion import track,settle
 
-def draw(t, sunset=False):
+def draw(t, sunset=False, director=None):
     import art
     m.painter=art.paint if sunset else None
     s=C.ImageSurface(C.FORMAT_RGB24,1080,1920)
@@ -19,6 +19,8 @@ def draw(t, sunset=False):
     clock=t+.32*max(0,t-.65)**2
     x,dt=wall(t,0,255,612,.68,280)
     scroll=min(507,78*t+177*max(0,t-.72)+22.44*min(1,t))
+    if director:
+        scroll=director(c,t,scroll)
     pole=744-scroll
     if sunset:
         art.scene(scroll)
@@ -55,7 +57,7 @@ def draw(t, sunset=False):
     for y in (-203,-146):m.box(-38,y,38*2,13,'fff3ce')
     m.push(0,-287-rebound(dt,45),0,.72,.72)
     if sunset:art.shadow(0,46,57,9,.7)
-    m.cat(0,0,-1,0,0,0,0,look=(.8,.8),mood='smug' if dt<0 else 'amazed' if dt<.65 else 'laughing')
+    m.cat(0,0,-1,0,0,0,0,blink=bool(director and .29<t<.39),look=(.8,.8),mood='smug' if dt<0 else 'amazed' if dt<.65 else 'laughing')
     m.pop();m.pop()
     # Stop the tracking camera as the bumper enters the frame.
     dogx=105+32*min(1,t/.72) if scroll<507 else 137+x-612
@@ -85,6 +87,7 @@ def draw(t, sunset=False):
     return s
 
 if __name__=='__main__':
+    from director import spring_cut
     for i in range(120):
-        surface=draw(i/24,'--sunset' in sys.argv)
+        surface=draw(i/24,"--sunset" in sys.argv,spring_cut if "--cut" in sys.argv else None)
         sys.stdout.buffer.write(surface.get_data())
