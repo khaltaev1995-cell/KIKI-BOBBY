@@ -168,3 +168,7 @@ ffmpeg -i Fetch.mp4 -i build/story.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a
 ## Две пляжные серии по 8 секунд
 
 [Лови!](Volley.mp4) · [Моя бабочка!](Flutter.mp4) · [Звуки](audio/CREDITS.md). Сборка обеих серий через bash duo.sh.
+
+## [Акула на пляже!](Fins.mp4)
+
+20 секунд на пляже Джумейра. Краб и утёнок по очереди пугают друг друга плавниками, пока из песка не появляется третий. Сборка через bash fins.sh. [Звуки](audio/CREDITS.md).
