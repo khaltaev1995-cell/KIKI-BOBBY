@@ -1,5 +1,14 @@
 """Seeded stereo Foley, pitched resonators and a small plucked ensemble."""
 import wave
+from pathlib import Path
+from functools import lru_cache
+from scipy.io.wavfile import read
+
+@lru_cache(maxsize=16)
+def sample(name):
+    rate,y=read(Path(__file__).parent/"audio"/(name+".wav"))
+    y=y.astype(float)
+    return rate,y/max(1,abs(y).max())
 import numpy as np
 from scipy.signal import butter,sosfilt,iirpeak,lfilter
 R=48000
@@ -28,6 +37,11 @@ class Mixer:
         for ratio,level in ([(1,1),(2,.64),(3,.32),(4,.2)] if bass else [(1,1),(2,.16),(4.01,.32),(9.12,.12)]):
             y+=level*np.sin(tau*f*ratio*(t+.00017*(1-np.exp(-150*t))))*np.exp(-(7+ratio*2)*t)
         self.add(at,y*(1-np.exp(-480*t)),vol,pan)
+
+    def clip(self,at,name,vol,pan,speed=1):
+        rate,y=sample(name)
+        positions=np.arange(0,len(y),rate*speed/R)
+        self.add(at,np.interp(positions,np.arange(len(y)),y),vol,pan)
 
     def play(self,at,name):
         r=self.rng
@@ -79,7 +93,20 @@ class Mixer:
 
 def render(story,path):
     mix=Mixer(story['duration'])
-    for at,name in story.get('sounds',[]):mix.play(at,name)
+    steps=0
+    last_laugh=-1
+    for at,name in sorted(story.get('sounds',[])):
+        if name=='step':
+            mix.clip(at,'step'+str(steps%3),.31,-.35 if steps<4 else -.5+.18*(steps-4),.9+.08*(steps%3))
+            steps+=1
+        elif name=='laugh':
+            if at-last_laugh>.56:
+                mix.clip(at,'giggle',.36,.35,1.06)
+                last_laugh=at
+        elif name=='thump':
+            mix.clip(at,'bounce',.43,.08,.84)
+        else:
+            mix.play(at,name)
     for at,n in story.get('music',[]):
         mix.note(at,n,.17 if n<55 else .115,-.15 if n<55 else .18,n<55)
     mix.save(path)

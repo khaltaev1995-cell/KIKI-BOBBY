@@ -90,3 +90,9 @@ mkdir -p build
 python3 studio.py fetch.json sound
 ffmpeg -i Fetch.mp4 -i build/story.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags faststart build/FetchSound.mp4
 ~~~
+
+## 3.2 · Записанные звуки
+
+[Новая версия](FetchLive.mp4) · [Источники и атрибуция](audio/CREDITS.md)
+
+Команда bash remix.sh пересобирает звук без рендера кадров. step чередует три удара по дереву, laugh запускает один фрагмент смеха на группу сигналов, thump использует запись отскока. В описании роликов с thump указывайте автора, источник, изменения и лицензию из audio/CREDITS.md.
