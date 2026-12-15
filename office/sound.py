@@ -3,8 +3,12 @@ import numpy as np
 from pathlib import Path
 from orchestra import Mixer,R,tau
 from scooter.band import synth
-from scooter.sound import voice,clock
+from voices import master, mix_scene
 from .cast import CALLS,LINES
+
+def clock(d):
+    return np.arange(round(R*d))/R
+
 
 CUES=[
 [(.22,'tap'),(.32,'ding'),(2.15,'keys'),(3.68,'bell'),(4.31,'keys'),(5.55,'tap'),(5.85,'print'),(6.66,'print'),(7.28,'paper'),(8.13,'pop'),(8.23,'boing'),(9.04,'oops'),(11.1,'squeak'),(12.73,'laugh'),(13.84,'laugh')],
@@ -60,27 +64,23 @@ def music(n):
     out*=.045/max(.001,np.sqrt(np.mean(out**2)))
     return out
 
-def score(n):
+def stems(n):
     m=Mixer(15)
     m.rng=np.random.default_rng(821+n)
-    m.bus[:]=music(n)
+    bed=music(n)
     time=clock(15)
-    for at,tag,key in CALLS[n]:
-        end=at+LINES[key][0]
-        m.bus*=np.interp(time,[at-.18,at,end,end+.17],[1,.49,.49,1])[:,None]
     for at in [[8.13],[3.8,9.3],[10.66],[6.68],[10.91],[4.67,9.63],[5.2,9.96],[9.62]][n]:
-        m.bus*=np.interp(time,[at-.58,at-.22,at+.17,at+.49],[1,.09,.09,1])[:,None]
-    m.bus+=m.air(time,160,580)[:,None]*.0019
+        bed*=np.interp(time,[at-.58,at-.22,at+.17,at+.49],[1,.09,.09,1])[:,None]
     if n==2:
-        for j in range(11):m.play(j,'roll')
+        for j in range(11):
+            m.play(j,'roll')
+        m.bus*=.37
     if n in (2,4,5,6):
         start,end=[(0,10.5),(.16,3.18),(0,1.47),(5.12,6.64)][[2,4,5,6].index(n)]
         for j,a in enumerate(np.arange(start,end,.223)):
             m.clip(a,'step'+str(j%3),.151,(-1)**j*.29,1.12+.13*(j%2))
     if n==1:
         for i in range(24):m.clip(8.24+i*.238,'step1',.21,.3*np.sin(i),1.54)
-    for at,tag,key in CALLS[n]:
-        m.add(at,voice(m,tag,key),1,-.24 if tag=='k' else .24)
     for j,(at,name) in enumerate(CUES[n]):
         pan=.32*np.sin(j)
         def fx(d,v,fn):
@@ -88,26 +88,28 @@ def score(n):
             m.add(at,fn(t)*np.minimum(t*200,1)*np.minimum((d-t)*36,1),v,pan)
         def freq(f):return tau*np.cumsum(f)/R
         if name=='print':
-            fx(.65,.057,lambda t:np.sin(tau*(136*t+3*np.sin(5*t)))*(.73+.27*np.sin(91*t))+.54*m.air(t,810,3150)*(.65+.35*np.sin(76*t)))
+            fx(.65,.057,lambda t:np.sin(tau*(136*t+3*np.sin(5*t)))*(.73+.27*np.sin(91*t))+.26*m.air(t,810,2700)*(.65+.35*np.sin(76*t)))
             m.clip(at+.53,'step0',.23,pan,1.56)
         elif name=='keys':
             for i in range(5):m.clip(at+i*.088,'step'+str(i%3),.22,pan,1.45+.22*(i%2))
         elif name=='snap':
             m.clip(at,'step0',.62,pan,1.32);m.clip(at+.112,'step2',.43,pan,1.97)
-            fx(.31,.095,lambda t:m.air(t,1900,8400)*(np.exp(-39*t)+.68*np.exp(-61*abs(t-.115))))
-        elif name=='quack':
-            fx(.27,.127,lambda t:sum(np.sin(k*freq(296+128*np.sin(16*t)+11*np.sin(118*t)))/k**.6 for k in (1,2,3,4))*np.sin(np.pi*t/.27)**.77)
+            fx(.31,.055,lambda t:m.air(t,1400,4700)*(np.exp(-39*t)+.68*np.exp(-61*abs(t-.115))))
+        elif name=='quack':continue  # recorded on the centre channel
         elif name=='laugh':m.clip(at,'giggle',.38,pan,1.05+.096*np.cos(j))
-        elif name=='squeak':fx(.39,.086,lambda t:np.sin(freq(450+357*np.sin(11*t)+18*np.sin(123*t)))*np.sin(t*np.pi/.39)**1.2)
+        elif name=='squeak':fx(.39,.063,lambda t:np.sin(freq(450+357*np.sin(11*t)+18*np.sin(123*t)))*np.sin(t*np.pi/.39)**1.2)
         elif name=='tap':m.clip(at,'step1',.43,pan,1.34)
-        elif name=='paper':fx(.6,.056,lambda t:m.air(t,740,6980)*np.sin(t*np.pi/.6)**1.2*(.65+.35*np.sin(t*52)))
+        elif name=='paper':fx(.49,.026,lambda t:m.air(t,670,4100)*np.sin(t*np.pi/.6)**1.2*(.65+.35*np.sin(t*52)))
         elif name=='ding':m.note(at,84,.2,pan)
         elif name=='drop':fx(.31,.12,lambda t:np.sin(tau*(500*t+1100*t*t))*np.exp(-14*t))
         elif name=='shine':
             for i,k in enumerate((72,76,79,84,88,91)):m.note(at+i*.068,k,.153,-.38+.15*i)
         else:m.play(at,name)
-    m.bus*=np.interp(time,[0,.018,14.84,15],[.1,1,1,0])[:,None]
-    m.save(Path('build/office')/f's{n:02}.wav')
+    return mix_scene(CALLS[n],LINES,CUES[n],bed,m.bus,n)
+
+def score(n):
+    lead,backing=stems(n)
+    master(Path('build/office')/f's{n:02}.wav',lead+backing)
 
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor

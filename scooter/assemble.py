@@ -19,12 +19,12 @@ def verify(path,seconds):
 def ff(*args):
     sp.run(['ffmpeg','-loglevel','error','-y',*map(str,args)],check=True)
 
-def assemble(build=BUILD,cuts=CUTS,master=MASTER,count=12,prefix='ride'):
+def assemble(build=BUILD,cuts=CUTS,master=MASTER,count=12,prefix='ride',audio_rate='192k'):
     cuts.mkdir(parents=True,exist_ok=True)
     build.mkdir(parents=True,exist_ok=True)
     playlist=build/'list.ffconcat'
     mix=build/'music.wav'
-    codec=['-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart']
+    codec=['-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a',audio_rate,'-movflags','+faststart']
     with wave.open(str(mix),'wb') as full,playlist.open('w') as listing:
         full.setparams((2,2,48000,0,'NONE',''))
         for i in range(count):
