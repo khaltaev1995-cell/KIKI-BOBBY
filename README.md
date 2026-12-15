@@ -118,3 +118,9 @@ ffmpeg -i Fetch.mp4 -i build/story.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a
 Красный платок, завиток, изумрудные глаза и два клычка сохраняются между сериями. В Python функция cat из characters.py принимает gesture со значением scheme или giggle, наклон головы lean в радианах, подъём хвоста tail от 0 до 1 и координаты лапки reach в локальных единицах. В kiki_voice.py находятся синтезированные мотив chirrup и мурлыканье purr. Смех взят из [звуковой библиотеки](audio/CREDITS.md).
 
 Запуск сцены через bash kiki.sh, листа поз через python3 kiki_poses.py.
+
+## Музыкальные темы Кики и Бобби
+
+[Сцена с новой музыкой](KikiMusic.mp4) · [Музыка отдельно](KikiTheme.mp3)
+
+В soundtrack.py метод Score.motif играет тему Кики, Score.bobby — ответ Бобби. Звуки инструментов синтезируются программно. Запуск bash soundtrack.sh собирает обе версии без перерисовки видео.
