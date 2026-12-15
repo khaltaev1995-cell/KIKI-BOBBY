@@ -12,6 +12,9 @@ for kind in ('cat','dog'):
     FIELDS[kind]=dict(x=180,y=500,scale=1,face=1,mood='calm',blink=False,
                       gaze=0,up=0,run=0,phase=None,angle=0,
                       **({'point':0} if kind=='cat' else {'tilt':0}))
+for kind in ('duck','gull','crab'):
+    FIELDS[kind]=dict(x=180,y=500,scale=1,face=1,phase=0,run=0,flap=0,
+                      gaze=0,up=0,blink=False,mood='calm',tilt=0,action=0,angle=0)
 SOUNDS={'roll':(), 'thump':(),
     'pop':(.13,300,930,.26),'zip':(.31,750,135,.22,0,.52),
     'step':(.11,180,55,.25,0,.26),'boing':(.58,423,88,.33,0,0,2),
@@ -88,6 +91,10 @@ def frame(s,t):
         kind=obj['kind']
         a=sample(obj,kind,t)
         x,y,k=a['x'],a['y'],a['scale']
+        if kind in ('duck','gull','crab'):
+            from coast import animal
+            animal(kind,**a)
+            continue
         if kind=='ball':
             m.push(x,y,a['angle'],k,k)
             m.e(0,0,26,26,'fc7070',m.K,2)
