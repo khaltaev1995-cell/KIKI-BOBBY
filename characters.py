@@ -4,8 +4,9 @@ K='321c35';G='f29b31';B='9e4528';W='fff2cf';A='514779';L='9083bb';D='33284e'
 def color(f):c.set_source_rgb(*(int(f[i:i+2],16)/255 for i in (0,2,4)))
 def push(x=0,y=0,r=0,a=1,b=1):c.save();c.translate(x,y);c.rotate(r);c.scale(a,b)
 def pop():c.restore()
+painter=None
 def end(f,k,w):
- if f:color(f);c.fill_preserve()
+ if f:(painter or color)(f);c.fill_preserve()
  if k:color(k);c.set_line_width(w);c.stroke()
  c.new_path()
 def e(x,y,a,b,f,k=None,w=3,r=0):
@@ -52,6 +53,11 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
   if not mood:eye(5+j*18,-3,16,16,*look,True,blink)
   if not mood:line(K,3,j*30,-25,(j*14,-21-j*5))
   for v in [0,7]:line(K,1.8,j*31,15+v,(j*62,10+v*2))
+ if painter:
+  for j in [-1,1]:
+   line(D,4,j*14,-34,(j*12,-29))
+   e(32*j,12,7,3,'e58aa6')
+  line(D,5,0,-36,(0,-27))
  if mood:expression(mood,5,-3,1,look,blink)
  p('f58492',K,2,0,12,(12,12),(6,18))
  if mood:mouth(mood,6,23,.9)
@@ -90,6 +96,10 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  p(G,K,3,-32,-79,(-35,-96),(-17,-85),(-18,-99),(5,-85))
  e(-68,-18,31,67,B,K,4,.36+run*(.96+.29*a)+.13*sin(8*t)+ear);e(-78,-16,9,30,'bf5732',None,0,.32)
  e(-6,-17,33,42,B)
+ if painter:
+  for i in range(3):
+   line('ffcd68',3,-43+i*6,17,(-46+i*6,23))
+  e(-20,-76,19,3,'ffe894',r=-.29)
  if mood:expression(mood,22,-17,1.48,look,blink)
  else:
   for j in [-1,1]:
@@ -101,6 +111,9 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
   e(36,62,19,21+6*a,'ff657b',K,3);line('bb3651',2,36,53,(36,67))
  elif sneeze<.4:e(28,45,34,14,W);e(34,51,11,10,K)
  e(36,25,59,26,W,K,3);e(64,15,26,17,K);e(57,10,10,4,'806477')
+ if painter:
+  e(74,12,4,2,'c494a4',r=.26)
+  line('fff6bf',2,32,17,(37,12))
  for m,n in [(6,21),(15,29),(-2,30)]:e(m,n,2,2,B)
  pop();pop()
 
@@ -115,7 +128,7 @@ def expression(name,x,y,size,look,blink):
     row,col=FACES[name]
     push(x,y,0,size,size)
     for j in [-1,1]:
-        eye(j*18,0,16,[16,18,13,17,15][row],*look,False,blink or row==4)
+        eye(j*18,0,16,[16,18,13,17,15][row],*look,bool(painter and size==1),blink or row==4)
         line(K,3,j*31,-22-row%2*4,(j*9,[-22,-29,-16,-31,-20][row]))
     pop()
 

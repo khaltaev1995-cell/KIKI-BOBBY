@@ -6,7 +6,9 @@ from characters import C
 from rig import wall,rebound,squash
 from motion import track,settle
 
-def draw(t):
+def draw(t, sunset=False):
+    import art
+    m.painter=art.paint if sunset else None
     s=C.ImageSurface(C.FORMAT_RGB24,1080,1920)
     c=m.c=C.Context(s)
     m.t=t
@@ -18,26 +20,30 @@ def draw(t):
     x,dt=wall(t,0,255,612,.68,280)
     scroll=min(507,78*t+177*max(0,t-.72)+22.44*min(1,t))
     pole=744-scroll
-    g=C.LinearGradient(0,0,0,480)
-    g.add_color_stop_rgb(0,.16,.52,.76)
-    g.add_color_stop_rgb(1,1,.94,.68)
-    c.set_source(g);c.paint()
-    m.e(85,136,53,53,'ffebae')
-    for i in range(9):
-        a=i*110-scroll*.3
-        m.e(a,401,105,141+44*cos(i*4),'67c29e')
-        m.e(a-14,411,85,125+44*cos(i*4),'419d88')
-    m.box(0,453,360,190,'ffd895')
-    for i in range(16):
-        a=i*72-scroll
-        m.box(a,385,69,70,'f5b96f')
-        m.box(a+3,385,5,70,'ffda91')
-        m.e(a+20,403,4,4,'be7643')
-        m.e(a+29,540+30*sin(i),19,4,'eba866')
-    m.box(0,372,360,17,'ae6349')
-    m.box(0,372,360,6,'ffd7a1')
+    if sunset:
+        art.scene(scroll)
+        art.shadow(pole+15,502,109,18,.81)
+    else:
+        g=C.LinearGradient(0,0,0,480)
+        g.add_color_stop_rgb(0,.16,.52,.76)
+        g.add_color_stop_rgb(1,1,.94,.68)
+        c.set_source(g);c.paint()
+        m.e(85,136,53,53,'ffebae')
+        for i in range(9):
+            a=i*110-scroll*.3
+            m.e(a,401,105,141+44*cos(i*4),'67c29e')
+            m.e(a-14,411,85,125+44*cos(i*4),'419d88')
+        m.box(0,453,360,190,'ffd895')
+        for i in range(16):
+            a=i*72-scroll
+            m.box(a,385,69,70,'f5b96f')
+            m.box(a+3,385,5,70,'ffda91')
+            m.e(a+20,403,4,4,'be7643')
+            m.e(a+29,540+30*sin(i),19,4,'eba866')
+        m.box(0,372,360,17,'ae6349')
+        m.box(0,372,360,6,'ffd7a1')
+        m.e(pole,499,69,12,'dc995d')
     wobble=settle(dt,0,18,4)
-    m.e(pole,499,69,12,'dc995d')
     m.push(pole,500,.16*wobble)
     m.box(-16,-229,32,228,'583851')
     for j in range(6):
@@ -48,6 +54,7 @@ def draw(t):
     m.line('ff9984',7,-27,-221,(-27,-106))
     for y in (-203,-146):m.box(-38,y,38*2,13,'fff3ce')
     m.push(0,-287-rebound(dt,45),0,.72,.72)
+    if sunset:art.shadow(0,46,57,9,.7)
     m.cat(0,0,-1,0,0,0,0,look=(.8,.8),mood='smug' if dt<0 else 'amazed' if dt<.65 else 'laughing')
     m.pop();m.pop()
     # Stop the tracking camera as the bumper enters the frame.
@@ -55,7 +62,11 @@ def draw(t):
     lift=rebound(dt,89) if dt>=0 else abs(sin(clock*9))*9
     w,h=squash(dt)
     if dt<0:w,h=1+.09*speed,1-.06*speed
-    m.e(dogx,501,65-lift*.21,9,'da975b')
+    if sunset:
+        art.shadow(dogx+26,504,105+lift*.12,15,.68-lift*.004)
+        art.shadow(dogx,501,61,7,.87*max(0,1-lift/25))
+    else:
+        m.e(dogx,501,65-lift*.21,9,'da975b')
     m.push(dogx,502-lift,0,.69*w,.69*h)
     roll=track(dt,(0,0),(.63,-2*pi))
     m.push(0,-88,roll)
@@ -70,9 +81,10 @@ def draw(t):
             pts=[((16 if i%2==0 else 7)*cos(i*pi/5),(16 if i%2==0 else 7)*sin(i*pi/5)) for i in range(10)]
             m.p('ffe143','a45229',2,*pts[0],*pts[1:])
             m.pop()
+    m.painter=None
     return s
 
 if __name__=='__main__':
     for i in range(120):
-        surface=draw(i/24)
+        surface=draw(i/24,'--sunset' in sys.argv)
         sys.stdout.buffer.write(surface.get_data())
