@@ -20,21 +20,43 @@ def line(k,w,*q):p(None,k,w,*q)
 def box(x,y,a,b,f):color(f);c.rectangle(x,y,a,b);c.fill()
 def clamp(a):return max(0,min(1,a))
 def eye(x,y,a,b,dx,dy,cat=False,closed=False):
- if closed:line(K,4,x-a,y+3,(x,y-9,x+a,y+3,x+a,y+3));return
- e(x,y,a,b,'fffdf4',K,2.6);x+=dx*a*.45;y+=dy*b*.4
- if cat:e(x,y,a*.57,b*.62,'77e7bb',K,1.6)
- e(x,y,a*.35 if cat else a*.49,b*.5,K);e(x+2,y-4,2.8,3,'ffffff')
+ push(x,y,0,a/16,b/17)
+ if closed:
+  line(K,3.5,-13,3,(-6,-6,7,-6,13,3))
+  pop();return
+ e(0,0,16,17,'fffdf4',K,2.3)
+ push()
+ c.scale(15,16);c.arc(0,0,1,0,2*pi);c.clip();c.scale(1/15,1/16)
+ push(max(-1,min(1,dx))*6,max(-1,min(1,dy))*6)
+ e(0,0,10.4,12.6,'148e84' if cat else '935133',K,1.6)
+ e(0,3,9.1,8.9,'6df5bf' if cat else 'ffc061')
+ e(0,-1,6.8 if cat else 7.8,9,K)
+ e(-3.1,-5.3,3.4,3.8,'ffffff')
+ e(3.9,3,1.45,1.55,'fffff2')
+ pop();pop()
+ if cat:line(K,1.8,-10,-13,(-2,-19,10,-18,14,-8))
+ pop()
+
 def paw(x,y,a,f):
  e(x,y,a,a*.82,f,K,3)
  for j in [-1,1]:line(K,1.6,x+j*a*.31,y+a*.69,(x+j*a*.29,y+a*.4))
 def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,mood=None,phase=None):
  push(x,y,.08*sin(15*t)*run,face,1)
- # tail
+ # The tip follows the same path as the tail, including the tickle pose.
  q=sin(6*t)
- for k,w in [(K,21),(A,15)]:
-  if tickle>0:line(k,w,20,26,(110,10,56+49*tickle,56+100*tickle,68+8*q,32+120*tickle))
-  else:line(k,w,-24,11,(-91,34,-98,-65+18*q,-123,-28+13*q))
- if tickle>0:e(68+8*q,32+120*tickle,9,10,W,K,2)
+ if tickle>0:
+  path=(20,26,(110,10,56+49*tickle,56+100*tickle,68+8*q,32+120*tickle))
+ else:
+  path=(-24,11,(-110,56,-86,-68+13*q,-124,-33+16*q))
+ for k,w in [(K,23),(A,17)]:
+  line(k,w,*path)
+ push()
+ c.set_dash([15,7,8,6,9,1000])
+ x1,y1,x2,y2,tx,ty=path[-1]
+ c.move_to(tx,ty);c.curve_to(x2,y2,x1,y1,*path[:2])
+ color(L);c.set_line_width(16);c.set_line_cap(0);c.stroke()
+ pop()
+ e(tx,ty,8.6,8.6,W)
  e(-10,13,47,29,A,K,4);e(3,22,29,16,L)
  for j in [-1,1]:
   u=j*(29+run*21*sin(23*t)+air*26);v=39+run*9*cos(23*t)*j-air*20
@@ -44,25 +66,31 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
    limb((j*20,17),(u,v),17,A,j,16)
   else:line(K,17,j*20,17,(u,v));line(A,12,j*20,17,(u,v))
   paw(u,v,11,W)
- push(4,-16,.09*sin(5*t)-.14*point)
+ push(4,-16,.055*sin(5*t)-.14*point)
  for j in [-1,1]:
-  p(A,K,4,j*48,-8,(j*52,-52),(j*16,-32));p('ff93a4',None,0,j*42,-21,(j*46,-42),(j*29,-29))
- p(A,K,4,-47,-17,(-38,-51,42,-49,48,-12),(55,6),(48,6),(55,14),(35,46,-38,43,-54,14),(-47,9),(-54,6))
+  twitch=.17*max(0,sin(4*t+j))**12
+  push(j*34,-24,j*(twitch+.06*run*sin(t*17)),j,1)
+  p(A,K,3.3,-23,-6,(13,-38,23,-39,18,12),(7,17))
+  p('f990a1',None,0,-9,-4,(13,-26,14,-29,12,3),(5,7))
+  p(L,None,0,7,6,(13,-5),(8,-3),(6,-10),(-3,1))
+  pop()
+ p(A,K,3.5,-46,-11,(-46,-40,29,-58,46,-15),(49,-6,52,-4,57,-2),(51,2),(58,9),(52,10),(54,15),(34,46,-28,45,-53,16),(-48,13),(-57,8),(-51,5),(-57,0),(-46,-2))
+ p(A,None,0,-17,-34,(-19,-42),(-10,-40),(-10,-47),(5,-39,12,-45,17,-33))
+ line(K,2.8,-17,-39,(-19,-45),(-9,-41),(-10,-48),(2,-41,9,-46,14,-40))
  for j in [-1,1]:
-  e(j*12+5,17,17,12,W)
-  if not mood:eye(5+j*18,-3,16,16,*look,True,blink)
-  if not mood:line(K,3,j*30,-25,(j*14,-21-j*5))
-  for v in [0,7]:line(K,1.8,j*31,15+v,(j*62,10+v*2))
- if painter:
-  for j in [-1,1]:
-   line(D,4,j*14,-34,(j*12,-29))
-   e(32*j,12,7,3,'e58aa6')
-  line(D,5,0,-36,(0,-27))
- if mood:expression(mood,5,-3,1,look,blink)
- p('f58492',K,2,0,12,(12,12),(6,18))
- if mood:mouth(mood,6,23,.9)
- elif laugh:e(6,26,12,8,K);e(6,30,7,3,"ff8391")
- else:line(K,2.5,-3,21,(3,25,6,19,6,18),(9,25,18,23,21,17))
+  push(0,0,0,j,1)
+  p(D,None,0,9,-38,(18,-37),(11,-29))
+  p(D,None,0,42,0,(52,0),(41,6))
+  p(D,None,0,40,8,(50,9),(39,13))
+  pop()
+ p(W,None,0,-33,13,(-23,1,-6,12,5,10),(16,10,32,4,38,14),(36,39,-19,44,-33,13))
+ for j in [-1,1]:
+  e(j*34,15,6,3,'ff99a0')
+  for v in [0,7]:line(K,1.5,j*29,15+v,(j*63,9+v*2+2*sin(t*5)))
+ expression(mood or ('laughing' if laugh else 'smug'),4,-5,1,look,blink)
+ p('fb8192',K,1.9,-2,12,(-1,9,10,9,11,12),(10,15,6,17,5,17),(2,17,-1,15,-2,12))
+ e(2,12,1.7,.8,'fff6de')
+ mouth(mood or ('laughing' if laugh else 'smug'),5,22,.86)
  pop()
  if point:
   u=30+78*point;line(K,18,22,25,(u,19));line(A,13,22,25,(u,19));paw(u,19,12,W);line(K,10,u+5,14,(u+18,14));line(W,6,u+5,14,(u+18,14))
@@ -89,31 +117,33 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
    limb((j*39,90),(u,v),29,G,-1,40)
   else:  line(K,29,j*39,90,(u,v));line(G,22,j*39,90,(u,v))
   paw(u+5,v,19,W)
- e(0,69,62,16,'15bfae',K,4);e(16,85,12,12,'ffcf38',K);e(13,81,3,3,W)
+ e(0,70,63,21,'15bfae',K,4)
+ line('91ffce',2,-46,77,(-13,88,35,84,47,78))
+ push(15,96,.17*sin(t*9)*(run+.25))
+ e(0,-8,4,6,'ffcf38',K,1.5)
+ e(0,3,14,14,'ffcf38',K,2.6)
+ points=[((10 if i%2==0 else 5)*sin(pi*i/5),3-(10 if i%2==0 else 5)*cos(pi*i/5)) for i in range(10)]
+ p('fff8c1','b56223',1,*points[0],*points[1:])
+ pop()
  push(0,0,tilt)
  e(64,-33,31,50,B,K,4,-.4-run*.6-ear)
- e(0,-3,83,83,G,K,5);e(-24,-62,32,12,'ffbd57',None,0,-.29)
- p(G,K,3,-32,-79,(-35,-96),(-17,-85),(-18,-99),(5,-85))
- e(-68,-18,31,67,B,K,4,.36+run*(.96+.29*a)+.13*sin(8*t)+ear);e(-78,-16,9,30,'bf5732',None,0,.32)
- e(-6,-17,33,42,B)
- if painter:
-  for i in range(3):
-   line('ffcd68',3,-43+i*6,17,(-46+i*6,23))
-  e(-20,-76,19,3,'ffe894',r=-.29)
- if mood:expression(mood,22,-17,1.48,look,blink)
- else:
-  for j in [-1,1]:
-   eye(22+27*j,-17,24,32,(look[0]-j*.8 if cross else look[0]),look[1],False,blink or sneeze>.35)
-   line(K,5,22+j*34,-57,(22+j*16,-61+6*sin(t*5)))
- e(30,40,39,27,K)
- if mood:e(30,40,37,25,W);mouth(mood,32,55,1.6)
- elif run or pant:
-  e(36,62,19,21+6*a,'ff657b',K,3);line('bb3651',2,36,53,(36,67))
- elif sneeze<.4:e(28,45,34,14,W);e(34,51,11,10,K)
- e(36,25,59,26,W,K,3);e(64,15,26,17,K);e(57,10,10,4,'806477')
- if painter:
-  e(74,12,4,2,'c494a4',r=.26)
-  line('fff6bf',2,32,17,(37,12))
+ p(G,K,4,-76,-22,(-65,-105,67,-103,78,-26),(82,-8,76,3,84,18),(86,59,47,75,2,75),(-60,76,-91,48,-76,-22))
+ p(G,K,3,-41,-71,(-37,-81,-31,-89,-13,-90),(-19,-83),(1,-98,16,-92,25,-83),(12,-83),(22,-79),(28,-72))
+ p(G,None,0,-42,-68,(-27,-81,7,-81,28,-70),(26,-54),(-30,-52))
+ line('ffdc8c',3,-28,-77,(-12,-87,4,-85,9,-86))
+ push(-59,-55,.35+run*(.93+.18*a)+.1*sin(8*t)+ear)
+ p(B,K,4,-18,1,(-10,-19,14,-12,17,11),(18,38,43,78,14,100),(-14,123,-46,96,-36,56),(-30,35,-29,17,-18,1))
+ line('ee8c53',4,-13,3,(-27,24,-42,78,-24,91))
+ pop()
+ p(B,None,0,-43,-27,(-41,-74,17,-61,22,-20),(26,10,9,27,-21,22),(-40,19,-47,2,-43,-27))
+ expression(mood or ('thrilled' if run or pant else 'curious'),21,-19,1.51,look,blink or sneeze>.35,cross)
+ e(26,43,42,26,W,K,2.6)
+ mouth(mood or ('thrilled' if run or pant else 'curious'),28,52,1.48)
+ e(34,25,58,23,W,K,3)
+ e(-23,30,9,5,'f89164')
+ p(K,None,0,33,9,(34,-5,83,-7,85,9),(86,19,70,32,61,33),(48,34,32,19,33,9))
+ e(53,6,12,4,'776282',r=-.13);e(47,5,4,2,'fff7e5')
+ e(76,16,3,2,'927994')
  for m,n in [(6,21),(15,29),(-2,30)]:e(m,n,2,2,B)
  pop();pop()
 
@@ -124,21 +154,37 @@ def limb(root, tip, width, fill, bend, length):
     for col,w in [(K,width),(fill,width-5)]:
         line(col,w,*root,mid,tip)
 
-def expression(name,x,y,size,look,blink):
-    row,col=FACES[name]
-    push(x,y,0,size,size)
-    for j in [-1,1]:
-        eye(j*18,0,16,[16,18,13,17,15][row],*look,bool(painter and size==1),blink or row==4)
-        line(K,3,j*31,-22-row%2*4,(j*9,[-22,-29,-16,-31,-20][row]))
-    pop()
+def expression(name,x,y,size,look,blink,cross=False):
+ row,col=FACES[name]
+ push(x,y,0,size,size)
+ catlike=size==1
+ for j in [-1,1]:
+  b=[16,17,14,16,15][row]
+  eye(j*18,0,16,b,look[0]-(j*.8 if cross else 0),look[1],catlike,blink or row==4)
+  outer=[-21,-22,-25,-19,-20][row]
+  inner=[-22,-26,-18,-27,-19][row]
+  if name in ('smug','teasing','curious') and j<0:inner-=4;outer-=2
+  line(K,2.8,j*29,outer,(j*24,outer-4,j*17,inner-2,j*10,inner))
+ pop()
 
 def mouth(name,x,y,size):
-    col=FACES[name][1]
-    push(x,y,0,size,size)
-    if col in (2,3):
-        e(0,0,6 if col==2 else 14,8,K)
-        if col==3:e(0,4,9,4,'ff8496')
-    else:
-        h=[2,10,0,0,-9,0][col]
-        line(K,3,-11,0,(-6,h,6,h,11,0))
-    pop()
+ row,col=FACES[name]
+ push(x,y,0,size,size)
+ if name in ('laughing','thrilled','delighted','yelling'):
+  h=12+2*sin(t*17)
+  p(K,K,2,-14,-2,(-6,0,7,0,14,-2),(9,h+3,-8,h+3,-14,-2))
+  e(1,h*.59,6.3,2.45,'ff8191')
+ elif name in ('terrified','stunned','alarmed'):
+  e(0,2,6 if col==2 else 9,7,K)
+  e(1,5,3,1.6,'ff91a3')
+ elif col==2:
+  e(0,2,4,4,K)
+ elif name in ('smug','proud','teasing'):
+  line(K,2.4,-11,1,(-4,6,10,4,15,-4))
+  line(K,2,13,-5,(17,-3))
+ elif col==5:
+  line(K,2.8,-11,0,(11,0))
+ else:
+  h=-6 if col==4 else 8 if col==1 else 4
+  line(K,2.5,-12,-1,(-6,h,6,h,12,-1))
+ pop()
