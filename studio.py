@@ -12,7 +12,7 @@ for kind in ('cat','dog'):
     FIELDS[kind]=dict(x=180,y=500,scale=1,face=1,mood='calm',blink=False,
                       gaze=0,up=0,run=0,phase=None,angle=0,
                       **({'point':0} if kind=='cat' else {'tilt':0}))
-SOUNDS={
+SOUNDS={'roll':(), 'thump':(),
     'pop':(.13,300,930,.26),'zip':(.31,750,135,.22,0,.52),
     'step':(.11,180,55,.25,0,.26),'boing':(.58,423,88,.33,0,0,2),
     'bell':(.32,1100,1080,.15),'laugh':(.15,802,400,.18),
@@ -23,7 +23,7 @@ def number(x):
     return type(x) in (int,float) and math.isfinite(x)
 
 def validate(s):
-    if not {'duration','actors'}<=set(s)<= {'duration','actors','camera','sounds'}:
+    if not {'duration','actors'}<=set(s)<= {'duration','actors','camera','sounds','music'}:
         raise ValueError('Expected duration, actors, optional camera and sounds')
     d=s['duration']
     if not number(d) or not 0<d<=180 or not (d*FPS%1==0):
@@ -51,6 +51,8 @@ def validate(s):
                 if not ok: raise ValueError(k+' value')
     for at,name in s.get('sounds',[]):
         if name not in SOUNDS or not number(at) or not 0<=at<d: raise ValueError('Invalid cue')
+    for at,n in s.get("music",[]):
+        if not number(at) or not 0<=at<d or type(n)!=int or not 24<=n<=96: raise ValueError("Invalid note")
     return int(d*FPS)
 
 def sample(obj,kind,t):
@@ -65,13 +67,8 @@ def sample(obj,kind,t):
     return out
 
 def sound(s):
-    import foley as f
-    length=round(s['duration']*f.rate)
-    f.mix=f.np.zeros((length+f.rate,2))
-    for at,name in s.get('sounds',[]): f.cue(at,*SOUNDS[name])
-    with f.wave.open('build/story.wav','wb') as w:
-        w.setparams((2,2,f.rate,0,'NONE',''))
-        w.writeframes((f.np.tanh(f.mix[:length]*1.5)*31000).astype('<i2').tobytes())
+    import orchestra
+    orchestra.render(s,"build/story.wav")
 
 def frame(s,t):
     import art,characters as m

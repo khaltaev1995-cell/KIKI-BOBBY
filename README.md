@@ -78,3 +78,15 @@ python3 chase.py | ffmpeg -f rawvideo -pix_fmt bgra -s 720x1280 -r 24 -i - -i sc
 - camera управляет x, y, zoom и scroll. sounds содержит пары [секунда, имя эффекта]. Имена и доступные параметры указаны в SOUNDS и FIELDS в studio.py.
 
 Фон пока один. Новые виды реквизита и действия добавляются в Python. Тесты запускаются командой python3 -m unittest.
+
+## 3.1 · Звук
+
+[Апорт с новой дорожкой](FetchSound.mp4) · [Первая версия](Fetch.mp4)
+
+В fetch.json поле music содержит пары [секунда, номер ноты MIDI]. В orchestra.py синтезируются мелодия, шаги, качение мяча, отскоки и смех. Для обновления только звука в существующем видео выполните из каталога проекта следующие команды.
+
+~~~sh
+mkdir -p build
+python3 studio.py fetch.json sound
+ffmpeg -i Fetch.mp4 -i build/story.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags faststart build/FetchSound.mp4
+~~~
