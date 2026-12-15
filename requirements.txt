@@ -1,0 +1,4 @@
+pycairo
+cairocffi
+numpy
+scipy
