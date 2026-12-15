@@ -42,7 +42,7 @@ def eye(x,y,a,b,dx,dy,cat=False,closed=False):
 def paw(x,y,a,f):
  e(x,y,a,a*.82,f,K,3)
  for j in [-1,1]:line(K,1.6,x+j*a*.31,y+a*.69,(x+j*a*.29,y+a*.4))
-def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,mood=None,phase=None,gesture=None,lean=0,tail=0,reach=None):
+def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,mood=None,phase=None,gesture=None,lean=0,tail=0,reach=None,kick=None,helmet=None,voice=0):
  push(x,y,.08*sin(15*t)*run,face,1)
  # The tip follows the same path as the tail, including the tickle pose.
  q=sin(6*t)
@@ -64,7 +64,10 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
  e(-10,13,47,29,A,K,4);e(3,22,29,16,L)
  for j in [-1,1]:
   u=j*(29+run*21*sin(23*t)+air*26);v=39+run*9*cos(23*t)*j-air*20
-  if phase is not None:
+  if kick is not None and j<0:
+   u,v=-26-30*kick,39-23*kick
+   limb((-20,17),(u,v),17,A,-1,17)
+  elif phase is not None:
    dx,dy=stride(phase,j,run)
    u=j*25+dx*(9+12*run);v=39-dy*(8+9*run)
    limb((j*20,17),(u,v),17,A,j,16)
@@ -106,12 +109,13 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
  expression(mood or ('laughing' if laugh else 'smug'),4,-5,1,look,blink)
  p('fb8192',K,1.9,-2,12,(-1,9,10,9,11,12),(10,15,6,17,5,17),(2,17,-1,15,-2,12))
  e(2,12,1.7,.8,'fff6de')
- mouth(mood or ('laughing' if laugh else 'smug'),5,22,.86)
- if laugh or mood in ('laughing','thrilled','delighted','smug','teasing'):
+ mouth(mood or ('laughing' if laugh else 'smug'),5,22,.86,voice)
+ if (not voice) and (laugh or mood in ('laughing','thrilled','delighted','smug','teasing')):
   for j in (-1,1):
    a=5+j*7
    p('fffdf4',K,.65,a-2,22,(a+2,22),(a,26))
 
+ if helmet: sport_cap(1,-31,.86,helmet)
  pop()
  if gesture=='scheme':
   for j in [-1,1]:
@@ -126,7 +130,7 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
  elif point:
   u=30+78*point;line(K,18,22,25,(u,19));line(A,13,22,25,(u,19));paw(u,19,12,W);line(K,10,u+5,14,(u+18,14));line(W,6,u+5,14,(u+18,14))
  pop()
-def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False,mood=None,phase=None,reach=None):
+def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False,mood=None,phase=None,reach=None,kick=None,helmet=None,voice=0):
  push(x,y,0,face,1)
  a=sin(21*t);b=cos(21*t)
  if not run:a=sin(7*t)
@@ -134,7 +138,10 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  e(-122,70+24*a,10,11,W,K,2)
  for j in [-1,1]:
   u=j*(35+39*a*run);v=158+j*b*17*run
-  if phase is not None:
+  if kick is not None and j<0:
+   u,v=-35-68*kick,158-44*kick
+   limb((-28,107),(u,v),36,B,1,38)
+  elif phase is not None:
    dx,dy=stride(phase+0,j,run)
    u=j*28+dx*(14+22*run);v=158-dy*(18+17*run)
    limb((j*28,107),(u,v),36,B,1,33)
@@ -171,13 +178,14 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  p(B,None,0,-43,-27,(-41,-74,17,-61,22,-20),(26,10,9,27,-21,22),(-40,19,-47,2,-43,-27))
  expression(mood or ('thrilled' if run or pant else 'curious'),21,-19,1.51,look,max(blink,float(sneeze>.35)),cross)
  e(26,43,42,26,W,K,2.6)
- mouth(mood or ('thrilled' if run or pant else 'curious'),28,52,1.48)
+ mouth(mood or ('thrilled' if run or pant else 'curious'),28,52,1.48,voice)
  e(34,25,58,23,W,K,3)
  e(-23,30,9,5,'f89164')
  p(K,None,0,33,9,(34,-5,83,-7,85,9),(86,19,70,32,61,33),(48,34,32,19,33,9))
  e(53,6,12,4,'776282',r=-.13);e(47,5,4,2,'fff7e5')
  e(76,16,3,2,'927994')
  for m,n in [(6,21),(15,29),(-2,30)]:e(m,n,2,2,B)
+ if helmet: sport_cap(-4,-59,1.48,helmet)
  pop()
  if reach is not None:
   # Front paw target in head-origin local coordinates (also works mirrored).
@@ -221,10 +229,14 @@ def expression(name,x,y,size,look,blink,cross=False):
   line(K,2.8,j*29,outer,(j*24,outer-4,j*17,inner-2,j*10,inner))
  pop()
 
-def mouth(name,x,y,size):
+def mouth(name,x,y,size,voice=0):
  row,col=FACES[name]
  push(x,y,0,size,size)
- if name in ('laughing','thrilled','delighted','yelling'):
+ if voice>.03:
+  h=3+10*voice
+  e(0,3,6+6*voice,h*.68,K)
+  e(0,3+h*.36,3+2*voice,1.6,'ff829f')
+ elif name in ('laughing','thrilled','delighted','yelling'):
   h=12+2*sin(t*17)
   p(K,K,2,-14,-2,(-6,0,7,0,14,-2),(9,h+3,-8,h+3,-14,-2))
   e(1,h*.59,6.3,2.45,'ff8191')
@@ -243,3 +255,16 @@ def mouth(name,x,y,size):
   h=-6 if col==4 else 8 if col==1 else 4
   line(K,2.5,-12,-1,(-6,h,6,h,12,-1))
  pop()
+
+
+def sport_cap(x,y,z,fill):
+    # Draw in the head coordinate system, after the ears.
+    push(x,y,0,z,z)
+    p(fill,K,3.2,-49,3,(-47,-50,31,-48,46,-3),(55,0),
+      (56,6),(7,1,-21,4,-43,9),(-49,3))
+    line('fff6c4',3,-33,-20,(-22,-33,2,-35,15,-29))
+    for u in (-26,-15,-4):
+        line('442f5d',4,u,-14,(u+4,-9))
+    e(27,-11,8,8,'fffdf1',K,1.7)
+    p('ffbb19',None,0,27,-18,(22,-10),(27,-10),(24,-5),(33,-13),(28,-13))
+    pop()

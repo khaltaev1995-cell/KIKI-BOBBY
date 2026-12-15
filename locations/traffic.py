@@ -97,12 +97,12 @@ def train(t,scroll,visible=True):
     pop()
 
 
-def giraffe(t,x,y,z=1,face=1,pink=False,speed=94):
+def giraffe(t,x,y,z=1,face=1,pink=False,speed=94,*,phase=None,go=1,mood="happy",gaze=(.61,-.04),tilt=0):
     """One kick per cycle. Front hoof grips the bar, rear hoof pushes then coasts."""
     accent=PINK if pink else TEAL
-    phase=t*speed/104+(0 if pink else .31)
+    phase=t*speed/104+(0 if pink else .31) if phase is None else phase
     a=2*pi*phase
-    kick=track(phase%1,(0,0),(.19,1),(.38,.8),(.81,0))
+    kick=go*track(phase%1,(0,0),(.19,1),(.38,.8),(.81,0))
     art.shadow(x,y,63*z,7*z,.42)
     push(x,y,0,z*face,z)
     for dx in (-39,40):
@@ -134,7 +134,7 @@ def giraffe(t,x,y,z=1,face=1,pink=False,speed=94):
         e(2+4*(i%2),-66-i*9,3.9,3.4,'ca6328')
     stroke('ffb927',7,5,-61,(13,-55),(29,-61))
     e(30,-61,5,5,'7f4850',K,1.6)
-    push(3,-114,.07*sin(a-.6))
+    push(3,-114,.07*sin(a-.6)+tilt)
     for j in (-1,1):
         e(24*j,-3,11,6,'ffcf38',K,2.1,j*-.46)
         e(25*j,-3,6,3,'ff9255',r=j*-.46)
@@ -142,12 +142,23 @@ def giraffe(t,x,y,z=1,face=1,pink=False,speed=94):
     e(-16,10,5,3,'ff8983')
     blink=m.eyelids((t+pink*.74)%3.7,(1.62,))
     for j in (-1,1):
-        eye(5+j*10,2,9,11,.61,-.04,False,blink)
+        eye(5+j*10,2,9,11,*gaze,False,1 if mood=="laughing" else blink)
+        if mood in ("sad","worried","stunned"):
+            line(K,2.4,5+j*5,-9,(5+j*16,-5))
+            if mood=="sad":
+                e(5+j*15,11,3,4,'63dffd','2692c1',.7)
+        elif mood=="smug":
+            line(K,2.3,5+j*5,-6,(5+j*16,-10))
     e(9,17,19,11,'ffe69a',K,2)
     for j in (-1,1):
         e(13+7*j,13,1.5,1.3,'924433')
-    p(K,None,0,1,18,(10,21,15,21,21,17),(18,27,5,27,1,18))
-    e(11,22.6,4,1.7,'ff818d')
+    if mood in ("sad","worried"):
+        line(K,2.4,3,23,(8,17,16,17,20,23))
+    elif mood in ("stunned","amazed"):
+        e(11,21,4,4,K)
+    else:
+        p(K,None,0,1,18,(10,21,15,21,21,17),(18,27,5,27,1,18))
+        e(11,22.6,4,1.7,'ff818d')
     p(accent,K,2.6,-28,-5,(-26,-41,19,-41,27,-10),(30,-6),(-8,-11),(-25,0))
     for i in range(2):
         line(BLUE,3.6,-17+i*8,-18,(-14+i*8,-14))
