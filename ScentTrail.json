@@ -1,0 +1,9 @@
+{
+  "short":"perfume","duration":20,
+  "title":"Her Perfume Gave Her Away! 🦋 | Kiki & Bobby",
+  "kiki":[[0,"smug"],[0.87,"delighted"],[1.96,"amazed"],[2.86,"teasing"],[3.6,"smug"],[4.75,"thrilled"],[6.14,"determined"],[7.39,"smug"],[8.36,"suspicious"],[9.73,"teasing"],[11.87,"worried"],[12.93,"stunned"],[13.61,"shy"],[14.56,"laughing"],[15.73,"curious"],[16.94,"stunned"],[17.7,"delighted"],[18.32,"laughing"]],
+  "bobby":[[0,"curious"],[1.19,"amazed"],[2.84,"suspicious"],[3.81,"sleepy"],[7.72,"curious"],[9.9,"focused"],[10.9,"amazed"],[11.61,"smug"],[12.95,"thrilled"],[13.99,"proud"],[15.23,"stunned"],[16.31,"bracing"],[16.95,"yelling"],[17.42,"alarmed"],[18.05,"shy"],[18.8,"laughing"]],
+  "frames":[0,0.6,1.25,2.58,3.96,5.16,6.49,7.55,8.63,9.46,10.62,11.74,12.47,13.25,14.61,15.87,17.14,18.01,19.26,19.92],
+  "rests":[[3.6,4.4],[7.28,8.08],[12.38,13.01],[15.98,17.3]],
+  "fx":[[0.22,"spray"],[0.57,"chime"],[1.32,"flutter",2.14],[2.54,"bell"],[3.04,"giggle",-0.4],[3.97,"tap"],[4.54,"steps",2.65,0.15],[4.9,"zip"],[6.78,"flutter",1.19],[7.09,"thump"],[7.94,"sniff"],[8.48,"steps",1.08,0.23],[9.62,"sniff"],[10.27,"steps",1.22,0.23],[10.72,"chime"],[11.06,"flutter",2.42],[11.72,"sniff"],[12.96,"boing"],[13.33,"bell"],[14.23,"giggle",0.38],[14.78,"giggle",-0.28],[15.16,"flutter",0.87],[16,"sniff"],[16.96,"sneeze"],[17.41,"flutter",1.29],[17.83,"chime"],[18.36,"giggle",-0.41],[18.85,"giggle",0.34],[19.32,"giggle",-0.26]]
+}

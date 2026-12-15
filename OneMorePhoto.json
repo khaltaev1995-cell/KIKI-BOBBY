@@ -1,0 +1,8 @@
+{
+  "short":"photo", "duration":22,
+  "title":"Same Friends, Years Later 📸 | Kiki & Bobby",
+  "kiki":[[0,"curious"],[2.12,"sad"],[4.38,"amazed"],[5.72,"teasing"],[6.92,"stunned"],[7.57,"laughing"],[8.89,"smug"],[9.74,"delighted"],[11.27,"sad"],[12.51,"shy"],[13.1,"curious"],[14.02,"stunned"],[15.5,"amazed"],[16.67,"delighted"],[17.42,"laughing"],[18.64,"happy"],[19.24,"delighted"]],
+  "bobby":[[0,"worried"],[3.7,"hopeful"],[4.38,"eager"],[6.09,"suspicious"],[6.95,"alarmed"],[7.75,"delighted"],[8.95,"proud"],[9.6,"laughing"],[11.27,"worried"],[12.66,"curious"],[13.4,"stunned"],[14.95,"amazed"],[16.06,"thrilled"],[16.96,"laughing"],[18.7,"delighted"],[19.24,"laughing"]],
+  "frames":[0.43,2.28,3.68,5.13,6.5,7.37,8.14,9.95,11.49,12.8,13.81,14.7,15.87,16.87,17.86,18.84,19.62,21.78],
+  "fx":[[0.08,"chime"],[3.85,"chime"],[4.51,"steps",1.4,0.195],[6.25,"tap"],[6.91,"pop"],[7.29,"quack"],[7.67,"tap"],[7.82,"giggle",-0.36],[8.45,"giggle",0.35],[9.52,"quack"],[10.33,"snap"],[12.94,"quack"],[13.44,"quack"],[14.18,"steps",1.35,0.33],[15.87,"quack"],[16.16,"quack"],[16.58,"chime"],[17.14,"giggle",0.35],[17.69,"giggle",-0.28],[18.44,"steps",0.52,0.19],[19.38,"snap"],[20.03,"chime"]]
+}

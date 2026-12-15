@@ -9,6 +9,17 @@ FPS = 24
 
 
 def renderers(story, width):
+    if 'short' in story:
+        from importlib import import_module
+        from shorts.stage import validate
+        if story['short'] not in ('arcade','photo','perfume'):
+            raise ValueError('Unknown short')
+        validate(story)
+        scene = import_module('shorts.'+story['short'])
+        def soundtrack(path):
+            from shorts.music import score
+            score(story,path)
+        return lambda t: scene.draw(story,t,width),soundtrack,width
     if 'actors' in story:
         import studio
         def render(s, path):
@@ -86,7 +97,10 @@ def main():
                      '-pix_fmt','bgra','-i','pipe:0']
             codec = ['-vf',f'scale={width}:-2','-c:v','libx264','-threads','5',
                      '-preset','veryfast' if mode=='draft' else 'medium','-tune','animation',
-                     '-crf','23' if mode=='draft' else '20','-pix_fmt','yuv420p']
+                     '-crf','23' if mode=='draft' else ('22' if 'short' in story else '20'),'-pix_fmt','yuv420p']
+            if mode == 'final' and story.get('short') == 'perfume':
+                # Limit bursts from the flower arch during fast camera moves.
+                codec += ['-maxrate','4200k','-bufsize','6400k']
         cmd = ['ffmpeg','-v','error',*video,'-i',str(wav),'-map','0:v:0','-map','1:a:0',
                *codec,'-c:a','aac','-b:a','192k','-ar','48000','-ac','2',
                '-movflags','+faststart',str(movie)]

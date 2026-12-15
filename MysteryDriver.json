@@ -1,0 +1,9 @@
+{
+  "short":"arcade", "duration":20,
+  "title":"Wait… Who’s Driving?! 🎮 | Kiki & Bobby",
+  "kiki":[[0,"determined"],[1.8,"thrilled"],[3,"smug"],[4,"teasing"],[5.53,"determined"],[7.5,"stunned"],[8.7,"suspicious"],[10.43,"alarmed"],[12.13,"amazed"],[14.8,"hopeful"],[16.1,"stunned"],[17.46,"laughing"],[19.11,"delighted"]],
+  "bobby":[[0,"thrilled"],[1.9,"focused"],[3.12,"amazed"],[4.1,"jealous"],[5.6,"determined"],[7.63,"alarmed"],[8.78,"curious"],[10.47,"stunned"],[12.36,"suspicious"],[13.7,"amazed"],[15,"eager"],[16.15,"thrilled"],[17.4,"laughing"],[18.81,"proud"]],
+  "frames":[0.3,2.96,4.5,7.93,9.93,11.12,12.61,13.65,15.74,16.6,17.54,19.43],
+  "rests":[[8.43,10.28],[12.48,13.44],[16.33,16.68]],
+  "fx":[[0.09,"motor",8.3],[0.28,"tap"],[1.07,"tap"],[1.49,"tap"],[2.81,"zip"],[3,"bell"],[4.25,"giggle",-0.38],[5.65,"tap"],[6.36,"tap"],[7.28,"bell"],[7.59,"skid"],[8.53,"thump"],[9.9,"tap"],[10.24,"motor",6.93],[10.36,"zip"],[11.91,"pop"],[12.51,"tap"],[13.43,"quack"],[13.72,"giggle",0.2],[15.6,"tap"],[15.99,"zip"],[16.69,"bell"],[17.18,"boing"],[17.84,"bell"],[18.09,"giggle",0.4],[18.52,"giggle",-0.35],[19.14,"quack"]]
+}

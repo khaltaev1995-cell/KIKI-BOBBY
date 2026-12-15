@@ -1,5 +1,7 @@
 # KIKI & BOBBY
 
+[**Три серии, таймкоды и исходники**](shorts/README.md) · [Кто за рулём?](MysteryDriver.mp4) · [Старое фото](OneMorePhoto.mp4) · [Аромат Кики](ScentTrail.mp4)
+
 [**Дубай · 10 локаций с превью и ключами**](locations/README.md) · [Видеообзор](locations/previews/DubaiTour.mp4) · [Пример JSON](locations/example.json)
 
 [![Десять локаций](locations/previews/catalog.jpg)](locations/README.md)
