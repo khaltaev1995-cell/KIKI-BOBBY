@@ -3,6 +3,9 @@ from math import sin,cos,pi
 import art,trip,characters
 from characters import e,p,box,line
 def background(t,place='jumeirah',scroll=0):
+    if place not in ('jumeirah','jbr'):
+        from locations import background as stage
+        return stage(t,place,scroll)
     trip.t=t;trip.c=characters.c
     trip.sky(3)
     if place=='jumeirah':

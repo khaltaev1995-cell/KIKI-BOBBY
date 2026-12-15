@@ -1,5 +1,9 @@
 # KIKI & BOBBY
 
+[**Дубай · 10 локаций с превью и ключами**](locations/README.md) · [Видеообзор](locations/previews/DubaiTour.mp4) · [Пример JSON](locations/example.json)
+
+[![Десять локаций](locations/previews/catalog.jpg)](locations/README.md)
+
 Кики придумывает хитрость, а Бобби с энтузиазмом помогает ей спрятаться. Детская 2D-комедия без диалогов.
 
 [Пилот «А где кошка?» со звуком](pilot/HideAndSeek.mp4) · [Тест прыжка без звука](Jump.mp4)
@@ -77,7 +81,7 @@ python3 chase.py | ffmpeg -f rawvideo -pix_fmt bgra -s 720x1280 -r 24 -i - -i sc
 - jump принимает [старт, длительность, высота]. Для бега анимируйте x и phase (число шаговых циклов), задайте run от 0 до 1.
 - camera управляет x, y, zoom и scroll. sounds содержит пары [секунда, имя эффекта]. Имена и доступные параметры указаны в SOUNDS и FIELDS в studio.py.
 
-Фон пока один. Новые виды реквизита и действия добавляются в Python. Тесты запускаются командой python3 -m unittest.
+Без поля location используется исходный фон. Для выбора одной из десяти локаций Дубая см. [каталог сцен](locations/README.md). Новые виды реквизита и действия добавляются в Python. Тесты запускаются командой python3 -m unittest.
 
 ## 3.1 · Звук
 

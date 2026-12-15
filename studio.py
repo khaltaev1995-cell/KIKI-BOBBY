@@ -26,8 +26,15 @@ def number(x):
     return type(x) in (int,float) and math.isfinite(x)
 
 def validate(s):
-    if not {'duration','actors'}<=set(s)<= {'duration','actors','camera','sounds','music'}:
+    if not {'duration','actors'}<=set(s)<= {'duration','actors','camera','sounds','music','location','live','riders'}:
         raise ValueError('Expected duration, actors, optional camera and sounds')
+    if 'location' in s:
+        from locations import LOCATIONS
+        if not isinstance(s['location'],str) or s['location'] not in LOCATIONS:
+            raise ValueError('Unknown location. See locations/README.md')
+    for flag in ('live','riders'):
+        if flag in s and ('location' not in s or type(s[flag]) is not bool):
+            raise ValueError(flag+' requires a location and a boolean')
     d=s['duration']
     if not number(d) or not 0<d<=180 or not (d*FPS%1==0):
         raise ValueError('Use whole frames at 24 fps, up to 180 seconds')
@@ -86,7 +93,12 @@ def frame(s,t):
     c.set_line_join(1)
     view=sample(s.get('camera',{}),'camera',t)
     camera(c,view['x'],view['y'],view['zoom'])
-    art.scene(view['scroll'])
+    if 'location' in s:
+        from locations import background
+        background(t,s['location'],view['scroll'],live=s.get('live',True),
+                   riders=s.get('riders',True))
+    else:
+        art.scene(view['scroll'])
     for obj in s['actors']:
         kind=obj['kind']
         a=sample(obj,kind,t)
