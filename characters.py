@@ -24,8 +24,18 @@ def eye(x,y,a,b,dx,dy,cat=False,closed=False):
  if closed>=.94:
   line(K,3.5,-13,3,(-6,-6,7,-6,13,3))
   pop();return
- c.translate(0,closed*2)
- c.scale(1,1-closed)
+ natural=getattr(painter,'rim',False) and closed>0
+ if natural:
+  push()
+  c.translate(0,closed*2)
+  c.scale(1,1-closed)
+  c.arc(0,0,16.6,0,2*pi)
+  c.clip()
+  c.scale(1,1/(1-closed))
+  c.translate(0,-closed*2)
+ else:
+  c.translate(0,closed*2)
+  c.scale(1,1-closed)
  e(0,0,16,17,'fffdf4',K,2.3)
  push()
  c.scale(15,16);c.arc(0,0,1,0,2*pi);c.clip();c.scale(1/15,1/16)
@@ -36,6 +46,11 @@ def eye(x,y,a,b,dx,dy,cat=False,closed=False):
  e(-3.1,-5.3,3.4,3.8,'ffffff')
  e(3.9,3,1.45,1.55,'fffff2')
  pop();pop()
+ if natural:
+  pop()
+  e(0,closed*2,16.2,16.75*(1-closed),None,K,2.25)
+  c.translate(0,closed*2)
+  c.scale(1,1-closed)
  if cat:line(K,1.8,-10,-13,(-2,-19,10,-18,14,-8))
  pop()
 
@@ -92,7 +107,10 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
  p(A,K,3.5,-46,-11,(-46,-40,29,-58,46,-15),(49,-6,52,-4,57,-2),(51,2),(58,9),(52,10),(54,15),(34,46,-28,45,-53,16),(-48,13),(-57,8),(-51,5),(-57,0),(-46,-2))
  push(-1,-37,.065*sin(7*t))
  p(A,K,2.8,-18,1,(-11,-19,13,-28,22,-10),(12,-16,8,-9,7,-5),(14,-9,20,-3,20,1),(9,0,-3,4,-18,1))
- p(A,None,0,-18,0,(20,0),(16,6),(-10,6))
+ if getattr(painter,'rim',False):
+  p('9970d8',None,0,-17,-1,(-6,1,11,-3,19,0),(6,6,-7,6,-17,-1))
+  line('ebccff',1.7,-12,-6,(-6,-16,7,-19,10,-16))
+ else:p(A,None,0,-18,0,(20,0),(16,6),(-10,6))
  line('b19edf',2.5,-10,-5,(-4,-13,5,-17,11,-14))
  pop()
  for j in [-1,1]:
@@ -169,7 +187,10 @@ def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cro
  e(64,-33,31,50,B,K,4,-.4-run*.6-ear)
  p(G,K,4,-76,-22,(-65,-105,67,-103,78,-26),(82,-8,76,3,84,18),(86,59,47,75,2,75),(-60,76,-91,48,-76,-22))
  p(G,K,3,-41,-71,(-37,-81,-31,-89,-13,-90),(-19,-83),(1,-98,16,-92,25,-83),(12,-83),(22,-79),(28,-72))
- p(G,None,0,-42,-68,(-27,-81,7,-81,28,-70),(26,-54),(-30,-52))
+ if getattr(painter,'rim',False):
+  p('ffbf35',None,0,-41,-69,(-27,-77,6,-77,28,-69),(5,-61,-25,-60,-41,-69))
+  line('fff898',3,-26,-78,(-15,-85,-6,-83,8,-86))
+ else:p(G,None,0,-42,-68,(-27,-81,7,-81,28,-70),(26,-54),(-30,-52))
  line('ffdc8c',3,-28,-77,(-12,-87,4,-85,9,-86))
  push(-59,-55,.35+run*(.93+.18*a)+.1*sin(8*t)+ear)
  p(B,K,4,-18,1,(-10,-19,14,-12,17,11),(18,38,43,78,14,100),(-14,123,-46,96,-36,56),(-30,35,-29,17,-18,1))
