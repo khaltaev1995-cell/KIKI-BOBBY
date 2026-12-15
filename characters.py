@@ -40,14 +40,16 @@ def eye(x,y,a,b,dx,dy,cat=False,closed=False):
 def paw(x,y,a,f):
  e(x,y,a,a*.82,f,K,3)
  for j in [-1,1]:line(K,1.6,x+j*a*.31,y+a*.69,(x+j*a*.29,y+a*.4))
-def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,mood=None,phase=None):
+def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,mood=None,phase=None,gesture=None,lean=0,tail=0,reach=None):
  push(x,y,.08*sin(15*t)*run,face,1)
  # The tip follows the same path as the tail, including the tickle pose.
  q=sin(6*t)
+ if phase is not None:
+  c.translate(0,-3*abs(sin(2*pi*phase)))
  if tickle>0:
   path=(20,26,(110,10,56+49*tickle,56+100*tickle,68+8*q,32+120*tickle))
  else:
-  path=(-24,11,(-110,56,-86,-68+13*q,-124,-33+16*q))
+  path=(-24,11,(-115,58,-101,-79+13*q-65*tail,-117+33*tail,-33+16*q-71*tail+tail*9*sin(19*t)))
  for k,w in [(K,23),(A,17)]:
   line(k,w,*path)
  push()
@@ -66,7 +68,15 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
    limb((j*20,17),(u,v),17,A,j,16)
   else:line(K,17,j*20,17,(u,v));line(A,12,j*20,17,(u,v))
   paw(u,v,11,W)
- push(4,-16,.055*sin(5*t)-.14*point)
+ # A loose scarf knot trails behind the head.
+ push(-32,19,.16*sin(6*t)+.16*run*sin(17*t))
+ p('df213d',K,2,-3,0,(-18,-2,-28,7,-44,-4),(-38,6),(-45,11),(-22,17,-14,10,-3,8))
+ line('ff9866',2,-11,5,(-25,11,-31,7,-34,7))
+ pop()
+ p('fb3449',K,2.5,-41,5,(-11,16,19,15,39,5),(35,21),(9,31),(-3,40),(-36,22))
+ line('ff8870',2,-18,23,(-1,31),(15,24))
+ e(-36,17,8,8,'ff4754',K,2)
+ push(4,-18,.055*sin(5*t)-.14*point+lean)
  for j in [-1,1]:
   twitch=.17*max(0,sin(4*t+j))**12
   push(j*34,-24,j*(twitch+.06*run*sin(t*17)),j,1)
@@ -75,8 +85,11 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
   p(L,None,0,7,6,(13,-5),(8,-3),(6,-10),(-3,1))
   pop()
  p(A,K,3.5,-46,-11,(-46,-40,29,-58,46,-15),(49,-6,52,-4,57,-2),(51,2),(58,9),(52,10),(54,15),(34,46,-28,45,-53,16),(-48,13),(-57,8),(-51,5),(-57,0),(-46,-2))
- p(A,None,0,-17,-34,(-19,-42),(-10,-40),(-10,-47),(5,-39,12,-45,17,-33))
- line(K,2.8,-17,-39,(-19,-45),(-9,-41),(-10,-48),(2,-41,9,-46,14,-40))
+ push(-1,-37,.065*sin(7*t))
+ p(A,K,2.8,-18,1,(-11,-19,13,-28,22,-10),(12,-16,8,-9,7,-5),(14,-9,20,-3,20,1),(9,0,-3,4,-18,1))
+ p(A,None,0,-18,0,(20,0),(16,6),(-10,6))
+ line('b19edf',2.5,-10,-5,(-4,-13,5,-17,11,-14))
+ pop()
  for j in [-1,1]:
   push(0,0,0,j,1)
   p(D,None,0,9,-38,(18,-37),(11,-29))
@@ -85,14 +98,30 @@ def cat(x,y,face,run,air,point,tickle,*,look=(.1,.6),blink=False,laugh=False,moo
   pop()
  p(W,None,0,-33,13,(-23,1,-6,12,5,10),(16,10,32,4,38,14),(36,39,-19,44,-33,13))
  for j in [-1,1]:
-  e(j*34,15,6,3,'ff99a0')
+  e(j*34,15,7,3,'ff99a0')
+  for dot in range(3):e(j*(21+3*dot),15+dot%2*3,.93,.93,'c48278')
   for v in [0,7]:line(K,1.5,j*29,15+v,(j*63,9+v*2+2*sin(t*5)))
  expression(mood or ('laughing' if laugh else 'smug'),4,-5,1,look,blink)
  p('fb8192',K,1.9,-2,12,(-1,9,10,9,11,12),(10,15,6,17,5,17),(2,17,-1,15,-2,12))
  e(2,12,1.7,.8,'fff6de')
  mouth(mood or ('laughing' if laugh else 'smug'),5,22,.86)
+ if laugh or mood in ('laughing','thrilled','delighted','smug','teasing'):
+  for j in (-1,1):
+   a=5+j*7
+   p('fffdf4',K,.65,a-2,22,(a+2,22),(a,26))
+
  pop()
- if point:
+ if gesture=='scheme':
+  for j in [-1,1]:
+   waving=j*4*sin(t*25)
+   paw(5+j*8,22+waving,10,W)
+ elif gesture=='giggle':
+  line(K,16,-22,27,(-2,12));line(A,12,-22,27,(-2,12))
+  paw(1,11+sin(t*19)*2,11,W)
+ elif reach is not None:
+  u,v=reach
+  line(K,17,24,27,(u,v));line(A,12,24,27,(u,v));paw(u,v,11,W)
+ elif point:
   u=30+78*point;line(K,18,22,25,(u,19));line(A,13,22,25,(u,19));paw(u,19,12,W);line(K,10,u+5,14,(u+18,14));line(W,6,u+5,14,(u+18,14))
  pop()
 def dog(x,y,face,run,tilt,sneeze,*,look=(.3,.2),blink=False,pant=False,ear=0,cross=False,mood=None,phase=None):
@@ -160,10 +189,15 @@ def expression(name,x,y,size,look,blink,cross=False):
  catlike=size==1
  for j in [-1,1]:
   b=[16,17,14,16,15][row]
-  eye(j*18,0,16,b,look[0]-(j*.8 if cross else 0),look[1],catlike,blink or row==4)
+  eye(j*18,0,17 if catlike else 16,b+1 if catlike else b,look[0]-(j*.8 if cross else 0),look[1],catlike,blink or row==4)
+  if catlike and not blink and row!=4:
+   line(K,2,j*32,-8,(j*37,-12))
+   line(K,1.6,j*33,-5,(j*38,-7))
+  if name=="sad":row=3
   outer=[-21,-22,-25,-19,-20][row]
   inner=[-22,-26,-18,-27,-19][row]
   if name in ('smug','teasing','curious') and j<0:inner-=4;outer-=2
+  if catlike and name in ("smug","teasing") and j==1:inner+=3;outer+=4
   line(K,2.8,j*29,outer,(j*24,outer-4,j*17,inner-2,j*10,inner))
  pop()
 
@@ -177,6 +211,7 @@ def mouth(name,x,y,size):
  elif name in ('terrified','stunned','alarmed'):
   e(0,2,6 if col==2 else 9,7,K)
   e(1,5,3,1.6,'ff91a3')
+ elif name=="sad":line(K,2.6,-10,1,(-7,-8,7,-8,10,1))
  elif col==2:
   e(0,2,4,4,K)
  elif name in ('smug','proud','teasing'):
