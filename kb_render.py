@@ -10,6 +10,10 @@ FPS = 24
 
 def renderers(story, width):
     if 'uzbekistan' in story:
+        if story['uzbekistan']=='concert':
+            from uzbekistan.mall.concert import draw
+            from uzbekistan.mall.concert_sound import score
+            return lambda t: draw(story,t,width),lambda path: score(story,path),width
         if story['uzbekistan']=='disco':
             from uzbekistan.mall.disco import draw
             from uzbekistan.mall.disco_sound import score
