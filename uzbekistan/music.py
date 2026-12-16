@@ -1,4 +1,6 @@
 """Original 6/8 courtyard tune and 4/4 fountain dance with close recorded calls."""
+import os
+import subprocess
 import numpy as np
 from orchestra import Mixer,R,tau
 from scooter.band import synth
@@ -62,16 +64,32 @@ def band(story):
     y=synth(events,round(R*story['duration']))
     return y*(.043/max(.001,np.sqrt(np.mean(y*y))))
 
+def recording(source,offset,length):
+    """Read just the selected stereo passage. Never import pictures or metadata."""
+    raw=subprocess.check_output([
+        'ffmpeg','-nostdin','-v','error','-ss',str(offset),'-i',source,
+        '-t',str(length),'-map','0:a:0','-ac','2','-ar',str(R),
+        '-af','highpass=f=40','-f','f32le','-'])
+    y=np.frombuffer(raw,dtype='<f4').reshape(-1,2).copy()
+    if len(y)!=round(R*length):
+        raise ValueError('The selected music passage is too short')
+    y*=.048/max(.001,np.sqrt(np.mean(y*y)))
+    t=np.arange(len(y))/R
+    y*=np.interp(t,[0,.042,length-.46,length],[0,1,1,0])[:,None]
+    return y
+
 def score(story,path):
     length=story['duration']
-    bed=band(story)
+    source=os.getenv('KIKI_TEA_AUDIO') if story['uzbekistan']=='tea' else None
+    bed=recording(source,story['music_start'],length) if source else band(story)
     fx=Mixer(length)
     city=story['uzbekistan']=='city'
     def clock(d):return np.arange(round(d*R))/R
     time=clock(length)
+    low=.45 if source else .15
     for a,b in ([(5.04,5.46),(12.9,13.76),(15.68,16.44)] if city else
                 [(3.36,3.89),(7.74,8.3),(10.11,11.3),(19.5,20.04)]):
-        bed*=np.interp(time,[a-.14,a,b,b+.24],[1,.15,.15,1])[:,None]
+        bed*=np.interp(time,[a-.14,a,b,b+.24],[1,low,low,1])[:,None]
     def bubble(at,f,vol,pan):
         t=clock(.17)
         fx.add(at,np.sin(tau*f*(t+3.14*t*t))*np.exp(-23*t)*(1-np.exp(-450*t)),vol,pan)
