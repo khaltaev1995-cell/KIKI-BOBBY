@@ -1,5 +1,7 @@
 # KIKI & BOBBY
 
+[**Чорсу · рынок в Ташкенте**](uzbekistan/chorsu/README.md) · [Снаружи](ChorsuOutside.mp4) · [Внутри](ChorsuInside.mp4)
+
 [**Узбекистан · два рилса**](uzbekistan/README.md) · [В чайхане](UzbekTea.mp4) · [Прогулка по Ташкент-Сити](TashkentCity.mp4)
 
 [**Париж под снегом · два рилса**](paris/README.md) · [Шарф снеговика](ParisScarf.mp4) · [Гонка на берете](ParisSled.mp4)

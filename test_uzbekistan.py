@@ -9,7 +9,7 @@ from voices import TAKES
 
 class Uzbekistan(unittest.TestCase):
     def test_shots(self):
-        for name in ('UzbekTea','TashkentCity'):
+        for name in ('UzbekTea','TashkentCity','ChorsuOutside','ChorsuInside'):
             story=json.loads(Path(name+'.json').read_text(encoding='utf8'))
             frame,_,_=renderers(story,180)
             count=round(story['duration']*FPS)
@@ -30,3 +30,13 @@ class Uzbekistan(unittest.TestCase):
     def test_bad_scene(self):
         with self.assertRaises(ValueError):
             renderers({'uzbekistan':'unknown'},360)
+
+    def test_market_backgrounds(self):
+        from uzbekistan.chorsu.backgrounds import background
+        for name in ('inside','outside'):
+            with self.subTest(name=name):
+                pic=background(name,360)
+                self.assertEqual((pic.get_width(),pic.get_height()),(360,640))
+                self.assertEqual(bytes(pic.get_data()),bytes(background(name,360).get_data()))
+        with self.assertRaises(KeyError):
+            background('invalid',360)

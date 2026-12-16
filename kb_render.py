@@ -10,6 +10,10 @@ FPS = 24
 
 def renderers(story, width):
     if 'uzbekistan' in story:
+        if story['uzbekistan'] in ('outside','inside'):
+            from uzbekistan.chorsu.film import draw
+            from uzbekistan.chorsu.sound import score
+            return lambda t: draw(story,t,width),lambda path: score(story,path),width
         from uzbekistan.film import draw
         from uzbekistan.music import score
         if story['uzbekistan'] not in ('tea','city'):
