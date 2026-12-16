@@ -1,5 +1,7 @@
 # KIKI & BOBBY
 
+[**Узбекистан · два рилса**](uzbekistan/README.md) · [В чайхане](UzbekTea.mp4) · [Прогулка по Ташкент-Сити](TashkentCity.mp4)
+
 [**Париж под снегом · два рилса**](paris/README.md) · [Шарф снеговика](ParisScarf.mp4) · [Гонка на берете](ParisSled.mp4)
 
 [**Office Day · Офисный день · 2 минуты, 16∶9**](office/README.md) · [Кадры](office/frames.jpg) · [Главы со звуком](office/chapters)
