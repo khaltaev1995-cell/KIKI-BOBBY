@@ -1,5 +1,7 @@
 # KIKI & BOBBY
 
+[**Дискотека в молле**](uzbekistan/mall/DISCO.md) · [Смотреть отдельный рилс](MallDisco.mp4)
+
 [**Ташкент-Сити Молл · недовольная продавщица**](uzbekistan/mall/README.md) · [Смотреть серию](CityMall.mp4)
 
 [**Чорсу · рынок в Ташкенте**](uzbekistan/chorsu/README.md) · [Снаружи](ChorsuOutside.mp4) · [Внутри](ChorsuInside.mp4)

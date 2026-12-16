@@ -1,0 +1,10 @@
+{
+ "uzbekistan":"disco", "duration":24,
+ "title":"The Grumpy Cat Started a Mall Disco! 🪩 | Kiki & Bobby",
+ "beat":0.43557, "intro":1.78, "lights_out":7.875, "drop":8.75,
+ "freeze":15.29, "restart":15.72, "lights_on":22.27,
+ "music":{"opening":0.222, "drop":104.776},
+ "calls":[[0.12,"s","hush"],[1.21,"b","yip"],[3.65,"k","ask"],[5.35,"b","whine"],[6.15,"k","chirp"],[8.18,"b","arf"],[22.59,"s","oops"]],
+ "fx":[[0.38,"doors"],[0.72,"foot"],[0.96,"foot"],[1.23,"foot"],[1.52,"foot"],[2.06,"pop"],[3.11,"swipe"],[4.79,"giggle"],[7.86,"switch"],[15.33,"quack"],[22.27,"switch"],[23.17,"quack"],[23.41,"giggle"]],
+ "frames":[0.13,0.86,1.58,2.39,3.77,4.88,5.72,6.85,7.64,8.31,9.22,10.76,12.86,14.17,15.49,16.03,17.78,18.58,19.83,20.46,21.92,22.42,22.97,23.69]
+}

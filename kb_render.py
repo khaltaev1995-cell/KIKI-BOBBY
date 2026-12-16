@@ -10,6 +10,10 @@ FPS = 24
 
 def renderers(story, width):
     if 'uzbekistan' in story:
+        if story['uzbekistan']=='disco':
+            from uzbekistan.mall.disco import draw
+            from uzbekistan.mall.disco_sound import score
+            return lambda t: draw(story,t,width),lambda path: score(story,path),width
         if story['uzbekistan']=='mall':
             from uzbekistan.mall.film import draw
             from uzbekistan.mall.sound import score
@@ -119,7 +123,7 @@ def main():
                      '-preset','veryfast' if mode=='draft' else 'medium','-tune','animation',
                      '-crf','23' if mode=='draft' else ('22' if 'short' in story else '20'),'-pix_fmt','yuv420p']
             if mode == 'final' and ('paris' in story or 'uzbekistan' in story):
-                codec += ['-maxrate','3500k' if story.get('uzbekistan')=='mall' else '3660k','-bufsize','4850k']
+                codec += ['-maxrate','3500k' if story.get('uzbekistan') in ('mall','disco') else '3660k','-bufsize','4850k']
             if mode == 'final' and story.get('short') == 'perfume':
                 # Limit bursts from the flower arch during fast camera moves.
                 codec += ['-maxrate','4200k','-bufsize','6400k']
