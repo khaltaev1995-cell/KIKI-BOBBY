@@ -34,3 +34,25 @@ class Disco(unittest.TestCase):
             self.assertLess(at,self.story['duration'])
             frame(at)
         if Path('MallDisco.mp4').exists():verify('MallDisco.mp4',1080,576)
+
+    def test_dancer_without_bow(self):
+        from uzbekistan.mall import clerk, dancer
+        from uzbekistan.stage import init, endframe, push, pop
+        def pink_pixels(t,original=False):
+            s=init(t,360,(180,320,1))
+            if original:
+                push(180,300)
+                clerk.head(t,(0,0),0,.6,0)
+                pop()
+            else:
+                beat=(t-self.story['drop'])/self.story['beat']
+                dancer.perform(self.story,t,beat,False)
+            endframe(s,t)
+            b,g,r,_=np.frombuffer(s.get_data(),np.uint8).reshape(640,360,4)[130:338].transpose(2,0,1)
+            return np.count_nonzero((r>180)&(g<115)&(b>110))
+        # The other short still uses the original clerk. Check the head region
+        # in an unlit set, without the magenta stage effects or glasses.
+        self.assertGreater(pink_pixels(2,True),180)
+        for t in (1.95,3.8,7.41,11.52,18.23,23.5):
+            with self.subTest(t=t):
+                self.assertLess(pink_pixels(t),60)

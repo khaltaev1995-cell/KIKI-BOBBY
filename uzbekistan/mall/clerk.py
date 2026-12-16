@@ -1,4 +1,4 @@
-"""The phone clerk has her own face rig, ears, paws and lime tee."""
+"""Shared face rig, ears, paws and lime tee for the two shop clerks."""
 from .sets import *
 
 LIME='b4fb16'
@@ -11,7 +11,7 @@ def mitt(x,y,r,a=0):
     for u in (-4,3):line('7977a0',1.3,u,10,(u-1,6))
     pop()
 
-def eye(sign,t,dx,dy,lid,blink):
+def eye(sign,t,dx,dy,lid,blink,tomcat=False):
     push(26*sign,-3,0,sign,1)
     # Outer lash rises while the inner corner sinks to form the scowl.
     outer=-21+lid*13
@@ -36,15 +36,28 @@ def eye(sign,t,dx,dy,lid,blink):
         e(u+5*sign-2,v-5,4.5,4.6,'ffffff')
         e(u-6*sign,v+5,2.5,2.5,'fff9bb')
         pop();pop()
-        line('080816',4.3,-24,inner,(-11,inner,11,outer,24,outer),(29,outer-5))
-        line('080816',2.5,20,outer+4,(28,outer+2))
+        if tomcat:
+            line('080816',3.6,-24,inner,(-11,inner,11,outer,24,outer))
+        else:
+            line('080816',4.3,-24,inner,(-11,inner,11,outer,24,outer),(29,outer-5))
+            line('080816',2.5,20,outer+4,(28,outer+2))
         pop()
     y=-16+lid*9
-    line('070615',7,-18,y,(-11,y,7,-30+lid*8,20,-29+lid*5))
+    line('070615',9 if tomcat else 7,-18,y,(-11,y,7,-30+lid*8,20,-29+lid*5))
     line('928bbb',2.1,-18,y-2,(-11,y-2,7,-32+lid*8,20,-31+lid*5))
     pop()
 
-def head(t,look,angle,irritated,voice):
+def forelock(t,back=False):
+    # The same three tips are visible in both views.
+    push(0,-47,.052*sin(8*t),-1 if back else 1,1)
+    p(BLACK,INKCAT,2.5,-28,2,(-24,-10,-16,-21,-2,-25),(-6,-14),
+      (4,-21,14,-26,31,-23),(17,-10),(32,-10),(23,-4,17,1,14,9))
+    p('33334e',None,0,-28,1,(-6,-11),(17,-10),(23,0),(0,13),(3,4),(-17,12),(-12,5))
+    line('8281a2',2.2,-19,-5,(-16,-12,-12,-15,-9,-17))
+    line('666588',2,-4,-9,(3,-14,11,-18,18,-18))
+    pop()
+
+def head(t,look,angle,irritated,voice,*,tomcat=False):
     push(0,0,angle)
     for j in (-1,1):
         push(j*47,-28,j*(.11+.06*sin(7*t+j)+irritated*.17),j,1)
@@ -56,15 +69,18 @@ def head(t,look,angle,irritated,voice):
         (43,-57,65,-40,70,-5),(79,5),(70,7),(78,16),(64,18),
         (53,59,-50,59,-66,18),(-78,15),(-69,7),(-78,5))
     line('615d83',2,-61,-28,(-55,-41,-29,-54,2,-54))
-    p('33334d',None,0,-29,-45,(-21,-51,-13,-60,7,-61),(-3,-55),(16,-53),(2,-38),(3,-48),(-12,-39),(-8,-49))
+    if tomcat:forelock(t)
+    else:p('33334d',None,0,-29,-45,(-21,-51,-13,-60,7,-61),(-3,-55),(16,-53),(2,-38),(3,-48),(-12,-39),(-8,-49))
     for j in (-1,1):
-        e(j*50,20,9,4,'cd6889',r=.12*j)
+        if tomcat:
+            for x,y in ((34,21),(39,26),(31,29)):e(j*x,y,1.65,1.65,'9691a9')
+        else:e(j*50,20,9,4,'cd6889',r=.12*j)
         for y in (18,25):
             line('aca8d5',1.68,44*j,y,(83*j,y-6+(y-18)*1.24+2*sin(4*t)))
     blink=m.eyelids(t,(9.64,12.22,14.63,16.91,20.83,22.68))
-    for j in (-1,1):eye(j,t,*look,irritated,blink)
-    e(0,28,29,15,'484860')
-    p('ff8da2',INKCAT,2,-7,19,(-10,13,10,13,7,19),(2,26,-3,26,-7,19))
+    for j in (-1,1):eye(j,t,*look,irritated,blink,tomcat)
+    e(0,28,31 if tomcat else 29,15,'5a5b73' if tomcat else '484860')
+    p('211e33' if tomcat else 'ff8da2',INKCAT,2,-7,19,(-10,13,10,13,7,19),(2,26,-3,26,-7,19))
     shine(-3,17,2)
     if voice>.01:
         e(0,33,7+6*voice,3+5*voice,'080817')
@@ -72,6 +88,9 @@ def head(t,look,angle,irritated,voice):
     else:
         line('0b0a1b',3.8,-14,36,(-8,26-irritated*6,7,26-irritated*6,15,36))
         line('afa6be',1.33,-5,35,(0,33,5,35,6,36))
+    if tomcat:
+        pop()
+        return
     # Small satin bow above the right ear.
     push(48,-50,.31+.05*sin(6*t))
     for j in (-1,1):

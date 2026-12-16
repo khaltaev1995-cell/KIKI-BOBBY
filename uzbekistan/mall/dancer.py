@@ -39,11 +39,8 @@ def back_head(t,tilt):
         x=21*i
         p('282439',None,0,x-9,-43,(x,-16-5*abs(i)),(x+10,-43))
     line('646483',2.4,-53,-25,(-33,-47,-19,-49,-8,-49))
-    push(-48,-49,-.25+.11*sin(t*7))
-    for j in (-1,1):
-        e(j*11,0,12,13,PINK,INKCAT,2,r=.34*j)
-        line('bf1959',2,5*j,2,(14*j,-3))
-    e(0,0,7,7,PINK,INKCAT,2);pop();pop()
+    forelock(t,back=True)
+    pop()
 
 def perform(story,t,beat,party):
     def k(*keys):return track(t,*keys)
@@ -139,7 +136,7 @@ def perform(story,t,beat,party):
         voice=max((sin(pi*(t-a)/LINES[key][0]) for a,who,key in story['calls']
                    if who=='s' and 0<t-a<LINES[key][0]),default=0)
         head(t,(k((.1,.2),(.79,-.45),(1.6,.61),(3,-.55),(4.96,.86),(6.81,-.71),
-             (9,.12),(21.8,.17),(22.41,.94),(22.99,0)),.87*hold+.15),tilt,.7+.24*hold,voice)
+             (9,.12),(21.8,.17),(22.41,.94),(22.99,0)),.87*hold+.15),tilt,.7+.24*hold,voice,tomcat=True)
         if party:
             shift=k((8.75,-45),(9.06,4),(9.24,0),(21.94,0),(22.25,-5))
             glasses(0,shift,1,tilt,pulse)
